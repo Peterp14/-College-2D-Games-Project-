@@ -24,6 +24,8 @@ public class QuadCutsceneScript : MonoBehaviour
 
     public GameObject ChapelSkipper;
 
+    public GameObject greg; 
+
     public GameObject ParticleObject;
 
 
@@ -35,16 +37,15 @@ public class QuadCutsceneScript : MonoBehaviour
 
     public float moveSpeed = 10f;
 
-    [Header("Spikeball")]
     public GameObject spikeball;
     public Transform samT;
     public Transform samBallPosition;
     public Transform samStartPosition;
     public Transform samExitPosition;
 
-    public GameObject speaker; 
+    public GameObject speaker;
 
-
+    public GameObject spikeBallDude; 
 
 
     public GameObject sam;
@@ -124,8 +125,21 @@ public class QuadCutsceneScript : MonoBehaviour
         }
         else
         {
+            luke.SetActive(false);
+            sam.SetActive(false);
+            greg.SetActive(false);
             spikeball.SetActive(false);
+            speaker.SetActive(false);
+            spikeBallDude.SetActive(false);
         }
+
+        if (!manager.GetBool("postersHung"))
+        {
+            luke.SetActive(false);
+        }
+
+        if (manager.actionsRemaining == 5)
+            player.transform.position = playerLunchSpawn.position;
     }
 
     public IEnumerator WillieDeath()
@@ -178,6 +192,7 @@ public class QuadCutsceneScript : MonoBehaviour
         Transform playerPosition = player.transform;
         Animator animator = player.GetComponent<Animator>();
         SpriteRenderer sprite = player.GetComponent<SpriteRenderer>();
+        BoxCollider2D bc = player.GetComponent<BoxCollider2D>();
 
         // Peter calls the player over
         dialogueRunner.StartDialogue("PeterCallsPlayer");
@@ -188,6 +203,7 @@ public class QuadCutsceneScript : MonoBehaviour
 
         sprite.flipX = true; 
         animator.SetBool("isMoving", true);
+        bc.enabled = false; 
 
         Vector3 yDestination = new Vector3(playerPosition.position.x,  peter.transform.position.y,  playerPosition.position.z  );
 
@@ -226,6 +242,8 @@ public class QuadCutsceneScript : MonoBehaviour
         yield return new WaitUntil(() => !dialogueRunner.IsDialogueRunning);
 
         player.inCutscene = false;
+        bc.enabled = true;
+
     }
 
     public IEnumerator LukePartyQuad()

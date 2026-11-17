@@ -34,7 +34,7 @@ public class HallEndOfDayCutsceneScript : MonoBehaviour
             manager = FindFirstObjectByType<GameManagerScript>();
         }
 
-        if (manager.GetBool("samKnockedOut"))
+        if (manager.GetBool("PersonalSpeaker"))
         {
             sam.SetActive(false);
         }
