@@ -321,7 +321,7 @@ public class GameManagerScript : MonoBehaviour
 
         if (currentPeriod == TimePeriod.EndOfDay && actionsRemaining == 4)
         {
-            if (GetBool("samKnockedOut"))
+            if (!GetBool("samKnockedOut"))
                 StartCoroutine(WaitForEvent(hallEndOfDayCutscenes.SamHello()));
             else
             {
