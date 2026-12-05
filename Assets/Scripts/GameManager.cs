@@ -48,7 +48,7 @@ public class GameManagerScript : MonoBehaviour
     //flags in dictionary for organization
     public Dictionary<string, object> flags = new Dictionary<string, object>
     {
-        { "hasChapelPass", false }, //should be false
+        { "hasChapelPass", true }, //should be false
         { "PersonalSpeaker", false },
         { "hasItem2", false },
         { "hasPaper", 0 },
@@ -80,8 +80,18 @@ public class GameManagerScript : MonoBehaviour
         { "gingerBicker", false }, //should be false
         { "samSpeakerBack", false }, //should be false
         { "samKnockedOut", false }, //should be false
-        { "hasMilk", false } //should be false
+        { "hasMilk", false }, //should be false
 
+        { "lucaPath", true },
+        { "creekingPlan", true }, //should be false
+        { "coffeeGirlInvited", true }, //should be false
+        { "lucaKnowsQuad", true }, //should be false
+        { "lucaOfficeHours", false }, //should be true 
+        { "lukeCreeking", false },
+        { "spikeballPlan", false },
+        { "hasSpikeballNet", false },
+        { "hasSpikeball", false },
+        { "samCreeking", false }
     };
 
 
@@ -335,7 +345,7 @@ public class GameManagerScript : MonoBehaviour
             StartCoroutine(WaitForEvent(quadCutscenes.LukePartyQuad()));
         }
 
-        if (currentPeriod == TimePeriod.Chapel && GetBool("samGettingBall") && actionsRemaining < GetInt("samGettingBallAt"))
+        if (currentPeriod == TimePeriod.Chapel && GetBool("samGettingBall") && actionsRemaining < GetInt("samGettingBallAt") && !GetBool("hasSpikeball"))
         {
             StartCoroutine(WaitForEvent(quadCutscenes.SamReturns()));
         }

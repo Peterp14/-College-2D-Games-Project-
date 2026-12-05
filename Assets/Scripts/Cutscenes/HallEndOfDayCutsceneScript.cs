@@ -20,8 +20,6 @@ public class HallEndOfDayCutsceneScript : MonoBehaviour
     public GameObject completeScreen; 
 
 
-
-
     void Start()
     {
         if (FindFirstObjectByType<DialogueRunner>() != null)
@@ -34,7 +32,7 @@ public class HallEndOfDayCutsceneScript : MonoBehaviour
             manager = FindFirstObjectByType<GameManagerScript>();
         }
 
-        if (manager.GetBool("PersonalSpeaker"))
+        if (manager.GetBool("samKnockedOut") || manager.GetBool("PersonalSpeaker"))
         {
             sam.SetActive(false);
         }

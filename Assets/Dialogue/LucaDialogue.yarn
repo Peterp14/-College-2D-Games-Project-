@@ -22,6 +22,7 @@ title: HelpLuca
 <<useAction>>
 <<set $helpedLuca = true>>
 Luca: Perfect! I want her to be in the Quad by the Afternoon. Convince her to be there during class, ok? Thanks!
+<<setBool "lucaPath" true>>
 <<stop>>
 ===
 
@@ -50,9 +51,10 @@ title: LucaLate
 <<stop>>
 ===
 
+
 title: LucaClass
 ---
-<<if !getBool("teacherDistracted")>>
+<<if !getBool("teacherDistracted") || getBool("lucaPath")>>
     <<if getBool("samBus")>>
         <<jump LucaClearClass>>
     <<endif>>
@@ -60,6 +62,12 @@ title: LucaClass
         <<jump LucaNarcClass>>
     <<endif>>
     Luca: Dang it, he noticed I was late. I need to get back in his good graces, or I'll have to see him in office hours later.
+
+    <<if getBool("lucaPath")>>
+        Luca: Of all the days to sleep in, it HAD to be today!
+        Luca: I can't propose if I'm stuck in office hours this afternoon!
+    <<endif>>
+
     Luca: What do I do?
     -> \[ACTION\] Throw Sam under the bus for being even later.
         <<jump LucaThrowSam>>
@@ -73,6 +81,7 @@ title: LucaClass
 <<endif>>
 ===
 
+
 title: Joke
 ---
 <<setBool "lucaSamBus" true>>
@@ -81,25 +90,115 @@ Luca: What's brown and sticky?
 Prof: A stick?
 Luca: ...
 Prof: That was lame.
+
 ===
 
 title: LucaThrowSam
 ---
 <<setBool "samBus" true>>
+<<setBool "lucaOfficeHours" false>>
 <<useAction>>
 Luca: Excuse me, Prof, Sam still isn't here, right?
 
 ===
 
+
 title: LucaClearClass
 ---
-Luca: Let's go! Glad that worked.
+<<if getBool("lucaPath")>>
+    <<if getBool("lucaKnowsQuad")>>
+        Luca: Thanks again! Come find me during Chapel hour!
+        <<stop>>
+    <<endif>>
+
+    Luca: Let's go! Glad that worked.
+    Luca: Anyway, did you get her to come to the Quad this afternoon?
+
+    -> \[ACTION\] I told her there would be a spikeball game. <<if getBool("coffeeGirlInvited")>>
+        <<jump LucaProposalUpdate>>
+    -> Not yet, I'll go talk to her.
+        Luca: Alright, let me know when you do!
+        <<stop>>
+<<else>>
+    Luca: Let's go! Glad that worked.
+    <<stop>>
+<<endif>>
 ===
+
+
 
 title: LucaNarcClass
 ---
 Luca: Ugh. Office hours again.
+
+<<if getBool("lucaPath")>>
+    Luca: Dude, how am I supposed to propose now?!
+<<endif>>
+
+<<stop>>
 ===
+
+
+title: LucaProposalUpdate
+---
+<<setBool "lucaKnowsQuad" true>>
+<<useAction>>
+Luca: SPIKEBALL! That's actually genius! She won't suspect a thing!
+Luca: We'll need to get a net and a ball to make it believable though. Meet me during Chapel hour and we'll figure out the rest.
+Luca: Thanks again, man!
+<<stop>>
+===
+
+
+
+title: LucaQuad
+---
+<<if getBool("lucaPath")>>
+    <<if getBool("lucaOfficeHours")>>
+        Luca: Dude, I'm still stuck going to office hours this afternoon!
+        Luca: I don't know how we're gonna pull this off...
+        <<stop>>
+    <<endif>>
+
+    <<if getBool("hasSpikeballNet")>>
+        Luca: Perfect! We got everything we need for the spikeball game!
+        Luca: I'll get everything set up after lunch.
+        <<stop>>
+    <<endif>>
+
+    <<if getBool("hasSpikeball")>>
+        Luca: HA! He has no idea I took it!
+        Luca: Quick, go grab the net while he's looking for the ball!
+        <<stop>>
+    <<endif>>
+
+    <<if getBool("spikeballPlan")>>
+        Luca: I'll be waiting by the bush. Just make sure you hit the ball over here!
+        <<stop>>
+    <<endif>>
+
+    Luca: Alright, we need to get our hands on a spikeball net.
+    Luca: Looks like Sam has one, but I doubt he's gonna let us borrow it after what happened in class.
+
+    -> \[ACTION\] What if I hit his ball into the bush?
+        Luca: Ooo, I like where this is going. I'll hide by the bush and grab the ball before Sam can find it.
+        Luca: While he's looking for it, you grab the net!
+        <<setBool "spikeballPlan" true>>
+	<<useAction>>
+        <<LucaToBush>>
+        <<stop>>
+    -> I'll figure something out.
+        <<stop>>
+<<else>>
+    Luca: What a beautiful day to be outside!
+    <<stop>>
+<<endif>>
+===
+
+
+
+
+
 
 title: LucaLunchStart
 ---

@@ -65,6 +65,7 @@ Sam: Daw...
 Luca: Daw...
 <<setBool "lucaSamBus" true>>
 ===
+
 title: SamEndOfDay
 ---
 Sam: As your RA, I get to chat with you! I hope you had a wonderful day today!
@@ -90,6 +91,10 @@ Sam: Well, I'll see you tomorrow! Stay out of trouble!
 
 title: SamQuad
 ---
+<<if getBool("hasSpikeball") && getBool("creekingPlan")>>
+    <<jump SamCreeking>>
+<<endif>>
+
 <<if getBool("samGettingBall")>>
     <<stop>>
 <<endif>>
@@ -122,6 +127,31 @@ title: samRuns
 ---
 <<SamGetsBall>>
 Sam: Good hit, now where is it???
+===
+
+title: SamCreeking
+---
+<<if getBool("samCreeking")>>
+    Sam: I'll be there this afternoon! Now where the heck is this ball...
+    <<stop>>
+<<endif>>
+
+Sam: Dude, I swear the ball landed right here. Where could it have gone?
+
+-> Did you hear Luca is proposing today?
+    Sam: WAIT, WHAT?!
+    Sam: We gotta creek that man!
+    -> \[ACTION\] Coffee Girl wants us to creek him right after he proposes. You in?
+        Sam: ABSOLUTELY! I've been waiting years for this!
+        Sam: I'll be on the Quad right after lunch.
+        Sam: Hopefully I'll have found my ball by then...
+        <<setBool "samCreeking" true>>
+        <<useAction>>
+        <<stop>>
+    -> Never mind.
+        <<stop>>
+-> Good luck finding it!
+    <<stop>>
 ===
 
 title: SamLostSpeaker

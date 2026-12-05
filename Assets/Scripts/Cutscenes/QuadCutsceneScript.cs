@@ -57,6 +57,11 @@ public class QuadCutsceneScript : MonoBehaviour
 
     private bool spikeballPaused = false;
 
+    public GameObject luca;
+    public Transform lucaBushPosition;
+    public GameObject spikeballNet;
+    public Transform lucaStartPosition;
+
     void Start()
     {
 
@@ -68,6 +73,8 @@ public class QuadCutsceneScript : MonoBehaviour
             dialogueRunner.AddCommandHandler("ResumeSpikeball", ResumeSpikeball);
             dialogueRunner.AddCommandHandler("SamGetsBall", SamGetsBall);
             dialogueRunner.AddCommandHandler("removeSpeaker", removeSpeaker);
+            dialogueRunner.AddCommandHandler("LucaToBush", LucaToBush);
+            dialogueRunner.AddCommandHandler("removeSpikeballNet", removeSpikeballNet);
         }
 
         if (FindAnyObjectByType<GameManagerScript>() != null)
@@ -92,6 +99,29 @@ public class QuadCutsceneScript : MonoBehaviour
         if (GameManagerScript.instance.currentPeriod == GameManagerScript.TimePeriod.Chapel)
         {
             ChapelSkipper.transform.position = new Vector2(3.42f, 1.19f);
+            if (manager.GetBool("spikeballPlan"))
+            {
+                if (manager.GetBool("hasSpikeball"))
+                {
+                    luca.transform.position = lucaStartPosition.position;
+                }
+                else
+                {
+                    luca.transform.position = lucaBushPosition.position;
+                }
+            }
+
+            if (manager.GetBool("hasSpikeball"))
+            {
+                sam.transform.position = samBallPosition.position;
+                spikeball.SetActive(false);
+                PauseSpikeball();
+            }
+
+            if (manager.GetBool("hasSpikeballNet"))
+            {
+                spikeballNet.SetActive(false);
+            }
         }
 
         if (GameManagerScript.instance.currentPeriod == GameManagerScript.TimePeriod.Afternoon)
@@ -474,6 +504,7 @@ public class QuadCutsceneScript : MonoBehaviour
         spikeballPaused = false;
     }
 
+
     public IEnumerator SamGetsBall()
     {
         player.inCutscene = true;
@@ -501,7 +532,6 @@ public class QuadCutsceneScript : MonoBehaviour
 
             Vector3 position = Vector3.Lerp(ballStart, ballEnd, progress);
 
-            // Arc upward as the ball flies away
             position.y += Mathf.Sin(progress * Mathf.PI) * arcHeight;
 
             spikeball.transform.position = position;
@@ -510,6 +540,17 @@ public class QuadCutsceneScript : MonoBehaviour
         }
 
         spikeball.transform.position = ballEnd;
+
+        // Luca secretly takes the ball
+        if (manager.GetBool("spikeballPlan"))
+        {
+            yield return new WaitForSeconds(0.2f);
+
+            spikeball.SetActive(false);
+            manager.SetFlag("hasSpikeball", true);
+
+            yield return StartCoroutine(LucaReturns());
+        }
 
         // Sam reacts and runs after it
         yield return new WaitForSeconds(0.4f);
@@ -535,7 +576,6 @@ public class QuadCutsceneScript : MonoBehaviour
         samTransform.position = samBallPosition.position;
         animator.SetBool("Moving", false);
 
-        // Hide the ball once Sam picks it up
         spikeball.SetActive(false);
 
         manager.SetFlag("samGettingBall", true);
@@ -546,8 +586,14 @@ public class QuadCutsceneScript : MonoBehaviour
         player.inCutscene = false;
     }
 
+
     public IEnumerator SamReturns()
     {
+        if (manager.GetBool("hasSpikeball"))
+        {
+            yield break;
+        }
+
         player.inCutscene = true;
 
         Transform samTransform = sam.transform;
@@ -617,5 +663,68 @@ public class QuadCutsceneScript : MonoBehaviour
     public void removeSpeaker()
     {
         Destroy(speaker); 
+    }
+
+
+    public IEnumerator LucaToBush()
+    {
+        player.inCutscene = true;
+
+        Transform lucaTransform = luca.transform;
+        Animator animator = luca.GetComponent<Animator>();
+        SpriteRenderer sprite = luca.GetComponent<SpriteRenderer>();
+
+        sprite.flipX = lucaBushPosition.position.x < lucaTransform.position.x;
+        animator.SetBool("Moving", true);
+
+        while (Vector2.Distance(lucaTransform.position,
+            lucaBushPosition.position) > 0.05f)
+        {
+            lucaTransform.position = Vector2.MoveTowards(
+                lucaTransform.position,
+                lucaBushPosition.position,
+                moveSpeed * Time.deltaTime
+            );
+
+            yield return null;
+        }
+
+        lucaTransform.position = lucaBushPosition.position;
+        animator.SetBool("Moving", false);
+
+        player.inCutscene = false;
+    }
+
+
+    public IEnumerator LucaReturns()
+    {
+        Transform lucaTransform = luca.transform;
+        Animator animator = luca.GetComponent<Animator>();
+        SpriteRenderer sprite = luca.GetComponent<SpriteRenderer>();
+
+        sprite.flipX = lucaStartPosition.position.x < lucaTransform.position.x;
+        animator.SetBool("Moving", true);
+
+        while (Vector2.Distance(lucaTransform.position,
+            lucaStartPosition.position) > 0.05f)
+        {
+            lucaTransform.position = Vector2.MoveTowards(
+                lucaTransform.position,
+                lucaStartPosition.position,
+                moveSpeed * Time.deltaTime
+            );
+
+            yield return null;
+        }
+
+        lucaTransform.position = lucaStartPosition.position;
+        animator.SetBool("Moving", false);
+    }
+
+
+    public void removeSpikeballNet()
+    {
+        manager.SetFlag("hasSpikeballNet", true);
+        spikeballNet.SetActive(false);
     }
 }

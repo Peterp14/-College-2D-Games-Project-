@@ -1,0 +1,82 @@
+﻿
+title: CoffeeClass
+---
+<<if getBool("creekingPlan")>>
+    Coffee Girl: Remeber to start gathering people to eventually creek him, I'm so excited! 
+    <<stop>>
+<<endif>>
+
+Coffee Girl: Hey! What's up?
+
+-> Are you going to be on the Quad this afternoon? <<if getBool("lucaPath")>>
+    <<jump CoffeeGirlQuad>>
+-> What are you drinking?
+    Coffee Girl: Coffee... Don't you know my nickname? 
+    <<stop>>
+-> Nothing, never mind.
+    <<stop>>
+===
+
+title: CoffeeGirlQuad
+---
+Coffee Girl: Probably not, I have some stuff I need to get done. Why?
+
+-> I heard there's going to be a spikeball game.
+    <<jump CoffeeGirlSpikeball>>
+-> Luca wants to propose to you.
+    <<jump RuinedProposal>>
+-> No reason.
+    Coffee Girl: Uhhh, okay?
+    <<stop>>
+===
+
+title: CoffeeGirlSpikeball
+---
+Coffee Girl: Ooo, that sounds fun! I might be able to make it.
+<<setBool "coffeeGirlInvited" true>>
+
+Coffee Girl: Actually, while you're here, I have something I wanted to ask you...
+Coffee Girl: I have a feeling Luca is going to propose to me soon. He's been acting a little suspicious lately.
+Coffee Girl: Whenever he does propose, I want him creeked IMMEDIATELY. Think you could help me get some people together for when the time comes?
+
+-> \[ACTION\] Absolutely!
+    <<jump HelpCoffeeGirl>>
+-> Isn't that a little mean?
+    <<jump ExplainCreeking>>
+-> Sorry, I've got other things to do.
+    <<stop>>
+===
+
+title: ExplainCreeking
+---
+Coffee Girl: What?! It's tradition! Besides, I think he'd be more disappointed if he DIDN'T get creeked frame 1.
+Coffee Girl: So, are you in?
+
+-> \[ACTION\] Alright, I'll help.
+    <<jump HelpCoffeeGirl>>
+-> No thanks.
+    <<stop>>
+===
+
+title: HelpCoffeeGirl
+---
+<<useAction>>
+<<setBool "creekingPlan" true>>
+Coffee Girl: YES! Thank you!
+Coffee Girl: Find some guys who would be willing to help. We'll also need a towel for him afterwards, that's also part of the tradition...
+Coffee Girl: Come find me during Lunch and we'll figure out the rest.
+Coffee Girl: Oh, and whatever you do, DON'T tell Luca!
+
+<<stop>>
+===
+
+title: RuinedProposal
+---
+Coffee Girl: WAIT, WHAT?!
+Coffee Girl: HE'S PROPOSING TODAY?!
+
+Luca: DUDE! YOU HAD ONE JOB!
+
+<<gameOver "You ruined Luca's surprise proposal.">>
+<<stop>>
+===
