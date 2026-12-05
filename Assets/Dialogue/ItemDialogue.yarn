@@ -81,3 +81,21 @@ title: steal
     <<gameOver "If you want his speaker, you need to take it in secret.">>
 <<endif>>
 ===
+
+
+title: SpikeballNet
+---
+<<if getBool("spikeballPlan") && getBool("hasSpikeball")>>
+    The spikeball net is unattended.
+
+    -> \[ACTION\] Take the spikeball net.
+        <<removeSpikeballNet>>
+        <<useAction>>
+        <<stop>>
+    -> Leave it.
+        <<stop>>
+<<else>>
+    Sam is currently using the spikeball net.
+    <<stop>>
+<<endif>>
+===

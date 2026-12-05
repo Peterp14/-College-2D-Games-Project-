@@ -195,24 +195,50 @@ Luke: Sam has a great set of speakers, but he's pretty protective over them. I t
 Luke: Maybe we can do something with his spikeball game to distract him. 
 === 
 
-title: LukeWantsSpeaker
+
+
+title: LukeQuad
 ---
-Luke: Did you get the speaker?
+<<if getBool("postersHung")>>
+    Luke: Did you get the speaker?
 
-<<if getBool("speakerStolen")>>
-    -> \[ACTION\] Here it is, Sam doesn't know we have it. 
-        <<useAction>>
-        <<setBool "speakerStolen" false>>
-        <<setBool "lukeHasSpeaker" true>>
-        Luke: Great job, lets head to lunch togther to plan what's next.
-        -> Sir yes sir
-            <<useAction>> 
+    <<if getBool("speakerStolen")>>
+        -> \[ACTION\] Here it is, Sam doesn't know we have it. 
+            <<useAction>>
+            <<setBool "speakerStolen" false>>
+            <<setBool "lukeHasSpeaker" true>>
+            Luke: Great job, lets head to lunch togther to plan what's next.
+            -> Sir yes sir
+                <<useAction>> 
+                <<stop>>
+    <<endif>>
+
+    -> Not yet. 
+        <<stop>>
+<<elseif getBool("creekingPlan")>>
+    <<if getBool("lukeCreeking")>>
+        Luke: I'll be on the Quad this afternoon. Luca won't know what hit him!
+        <<stop>>
+    <<endif>>
+
+    Luke: Hey man, what's up?
+
+    -> \[ACTION\] Wanna help creek Luca this afternoon?
+        Luke: HUH?! He's engaged!!! 
+        ->  Nah, he's proposing later today.
+            Luke: OHHH so we're creeking him IMMEDIATELY. That's hilarious I can't wait, will be there. 
+            <<setBool "lukeCreeking" true>>
+            <<useAction>>
             <<stop>>
-<<endif>>
-
--> Not yet. 
+    -> Nothing much.
+        <<stop>>
+<<else>>
+    Luke: Blank
     <<stop>>
+<<endif>>
 ===
+
+
 
 title: LukeLunchChat
 ---
