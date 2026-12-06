@@ -63,8 +63,7 @@ title: HelpCoffeeGirl
 <<useAction>>
 <<setBool "creekingPlan" true>>
 Coffee Girl: YES! Thank you!
-Coffee Girl: Find some guys who would be willing to help. We'll also need a towel for him afterwards, that's also part of the tradition...
-Coffee Girl: Come find me during Lunch and we'll figure out the rest.
+Coffee Girl: Find his friends who would be willing to help, we'll need four total including you. We'll also need a towel for him afterwards, that's also part of the tradition...
 Coffee Girl: Oh, and whatever you do, DON'T tell Luca!
 
 <<stop>>
@@ -80,3 +79,40 @@ Luca: DUDE! YOU HAD ONE JOB!
 <<gameOver "You ruined Luca's surprise proposal.">>
 <<stop>>
 ===
+
+
+title: CoffeeGirlLunch
+---
+<<declare $coffeeGirlLunchTalked = false>>
+
+<<if getBool("creekingPlan") and !$coffeeGirlLunchTalked>>
+    <<set $coffeeGirlLunchTalked = true>>
+    Coffee Girl: Hey! We're still playing spikeball after lunch, right?
+    -> Yep! See you on the Quad!
+        Coffee Girl: Awesome! I'll head over right after I finish eating.
+        <<stop>>
+    -> Do you think Luca will propose soon?
+        Coffee Girl: I hope so! I've been dropping hints for a while now.
+        Coffee Girl: Just remember our little creeking plan for whenever it happens!
+        -> Don't worry, I haven't forgotten!
+            Coffee Girl: Perfect! I'll see you after lunch!
+            <<stop>>
+        -> \[ACTION\] How did you and Luca meet?
+            Coffee Girl: OH MY GOODNESS! I'm so glad you asked!
+            You spend an unreasonable amount of time listening to her talk about Luca.
+            Coffee Girl: And the rest is history!
+            <<useAction>>
+            <<stop>>
+<<else>>
+    Coffee Girl: Hey! How's your day going?
+    -> Pretty good!
+        Coffee Girl: Glad to hear it!
+        <<stop>>
+    -> \[ACTION\] What kind of coffee are you drinking?
+        Coffee Girl: Well, that depends on what you consider coffee...
+        You spend the next several minutes learning more about coffee than you ever wanted to know.
+        <<useAction>>
+        <<stop>>
+<<endif>>
+===
+

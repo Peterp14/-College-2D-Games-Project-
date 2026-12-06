@@ -155,10 +155,14 @@ public class LunchCutsceneScript : MonoBehaviour
 
         // Luke knocks PurpleGuy over
         purpleGuy.transform.rotation = Quaternion.Euler(0, 0, -90);
+        purpleGuy.GetComponent<BoxCollider2D>().enabled = false;
 
         yield return new WaitForSeconds(1f);
 
+   
+
         player.inCutscene = false;
+
     }
 
     public IEnumerator LukeLunchChat()

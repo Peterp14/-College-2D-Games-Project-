@@ -83,6 +83,7 @@ Luke: I LOVE that you agree. If you catch anyone who disagrees, LET. ME. KNOW...
 <<stop>>
 ===
 
+
 title: LukeLunch
 ---
 <<if getBool("lukeHasSpeaker")>>
@@ -92,20 +93,64 @@ title: LukeLunch
 <<if !getBool("lukeHasSpeaker") and getBool("postersHung")>>
     <<jump LukeNoParty>>
 <<endif>>
+
+<<if getBool("lukeCreeking")>>
+    Luke: I'll see you on the Quad after lunch! This is gonna be great!
+    <<stop>>
+<<endif>>
+
 <<if $gingerDefeated>> 
     Luke: That'll teach him to defend Windows!
     Luke: Anyway, what's up?
     -> Thanks for having my back!
         Luke: Of course, bro! That's what Linux users are for!
         <<stop>>
+    -> Wanna help creek Luca this afternoon? <<if getBool("creekingPlan")>>
+        <<jump LukeCreeking>>
 <<else>>
     Luke: What's up man?
     -> That guy over just yapped to me about how he ADORES Windows. <<if getBool("friendedLuke") and $seenWindowsGuy and !$lukeWillHelp>>
         <<jump LukeAngry>>
+    -> Wanna help creek Luca this afternoon? <<if getBool("creekingPlan")>>
+        <<jump LucaOverhears>>
     -> Nothing much.
         <<stop>>
 <<endif>>
 ===
+
+
+
+title: LucaOverhears
+---
+Luke: HUH?! He's engaged!!!
+
+Luca: Wait, what did you just say?
+
+Luke: Oh shoot...
+
+Luca: Dude! You guys were planning to creek me?! I haven't even proposed yet! Screw that I'm BAILING! 
+
+Luke: Shoot, we blew it, man. You should've told me when I wasn't sitting right next to him!
+
+<<setBool "lucaKnowsCreeking" true>>
+<<stop>>
+===
+
+
+title: LukeCreeking
+---
+Luke: HUH?! He's engaged!!!
+-> Nah, he's proposing later today. Coffee Girl wants us to creek him right after.
+    Luke: OHHH so we're creeking him IMMEDIATELY.
+    Luke: That's hilarious! I can't wait!
+    Luke: I'll be on the Quad after lunch!
+    <<setBool "lukeCreeking" true>>
+    <<stop>>
+-> Nothing much.
+    <<stop>>
+===
+
+
 
 title: LukeNoParty
 ---
@@ -197,6 +242,7 @@ Luke: Maybe we can do something with his spikeball game to distract him.
 
 
 
+
 title: LukeQuad
 ---
 <<if getBool("postersHung")>>
@@ -215,28 +261,12 @@ title: LukeQuad
 
     -> Not yet. 
         <<stop>>
-<<elseif getBool("creekingPlan")>>
-    <<if getBool("lukeCreeking")>>
-        Luke: I'll be on the Quad this afternoon. Luca won't know what hit him!
-        <<stop>>
-    <<endif>>
-
-    Luke: Hey man, what's up?
-
-    -> \[ACTION\] Wanna help creek Luca this afternoon?
-        Luke: HUH?! He's engaged!!! 
-        ->  Nah, he's proposing later today.
-            Luke: OHHH so we're creeking him IMMEDIATELY. That's hilarious I can't wait, will be there. 
-            <<setBool "lukeCreeking" true>>
-            <<useAction>>
-            <<stop>>
-    -> Nothing much.
-        <<stop>>
 <<else>>
     Luke: Blank
     <<stop>>
 <<endif>>
 ===
+
 
 
 

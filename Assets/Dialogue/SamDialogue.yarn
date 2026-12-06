@@ -169,6 +169,18 @@ Greg: You're welcome. Better be a good party.
 title: SamLunch
 ---
 
+<<if getBool("samCreeking")>>
+    Sam: Dude, I can't wait to creek Luca later! Still kinda confused about where my spikeball net went though...
+    -> Maybe someone borrowed it?
+        Sam: Who borrows an entire spikeball net without asking?!
+        Sam: Whatever, I'll look for it later.
+        <<stop>>
+    -> I'm sure it'll turn up.
+        Sam: Hopefully! That thing wasn't cheap.
+        Sam: Anyway, I'll see you on the Quad!
+        <<stop>>
+<<endif>>
+
 <<if getBool("lukeHasSpeaker")>>
     Sam: Man, I'm so bumed I lost my speaker.
     -> \[ACTION\] Greg and Ginger have your speaker over there <<if $gingerRevengeArc>>

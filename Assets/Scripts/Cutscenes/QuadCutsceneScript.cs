@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using Yarn.Unity;
-using UnityEngine.UIElements;
+
 
 public class QuadCutsceneScript : MonoBehaviour
 {
@@ -15,7 +15,7 @@ public class QuadCutsceneScript : MonoBehaviour
 
     public GameObject peter;
 
-    public GameObject luke; 
+    public GameObject luke;
 
     public Transform playerLunchSpawn;
     public Transform playerChapelSpawn;
@@ -24,7 +24,7 @@ public class QuadCutsceneScript : MonoBehaviour
 
     public GameObject ChapelSkipper;
 
-    public GameObject greg; 
+    public GameObject greg;
 
     public GameObject ParticleObject;
 
@@ -45,7 +45,7 @@ public class QuadCutsceneScript : MonoBehaviour
 
     public GameObject speaker;
 
-    public GameObject spikeBallDude; 
+    public GameObject spikeBallDude;
 
 
     public GameObject sam;
@@ -62,6 +62,25 @@ public class QuadCutsceneScript : MonoBehaviour
     public GameObject spikeballNet;
     public Transform lucaStartPosition;
 
+    [Header("Creeking Afternoon")]
+    public GameObject coffeeGirl;
+    public Transform lucaAfternoonPosition, samAfternoonPosition, peterAfternoonPosition, lukeAfternoonPosition;
+    public Transform coffeeGirlSpawnPosition, coffeeGirlProposalPosition;
+    public Transform afternoonSpikeballPosition, lucaEscapePosition;
+    public Transform creekEntrancePosition;
+    public GameObject creekArea;
+    public CanvasGroup fadeOverlay;
+    public Transform creekPlayerPosition, creekLucaPosition, creekCoffeeGirlPosition;
+    public Transform creekSamPosition, creekPeterPosition, creekLukePosition;
+    public Transform creekWaterPosition;
+    public Camera creekCamera;
+    public float fadeDuration = .7f;
+    public float carrySpeed = 4f;
+    public float carryAngle = 90f;
+    public float swingDistance = .35f;
+    public int carrySortingBoost = 20;
+    public float creekCharacterScale = 1.3f;
+
     void Start()
     {
 
@@ -69,6 +88,12 @@ public class QuadCutsceneScript : MonoBehaviour
         {
             dialogueRunner = FindFirstObjectByType<DialogueRunner>();
             dialogueRunner.AddCommandHandler("Snitching", Snitching);
+            dialogueRunner.AddCommandHandler("BeginProposal", BeginProposal);
+            dialogueRunner.AddCommandHandler("LucaEscape", LucaEscape);
+            dialogueRunner.AddCommandHandler<int>("GoCreek", GoCreek);
+            dialogueRunner.AddCommandHandler("ThrowLuca", ThrowLuca);
+            dialogueRunner.AddCommandHandler("ThrowCoffeeGirl", ThrowCoffeeGirl);
+            dialogueRunner.AddCommandHandler("ThrowPlayer", ThrowPlayer);
             dialogueRunner.AddCommandHandler("PauseSpikeball", PauseSpikeball);
             dialogueRunner.AddCommandHandler("ResumeSpikeball", ResumeSpikeball);
             dialogueRunner.AddCommandHandler("SamGetsBall", SamGetsBall);
@@ -129,8 +154,8 @@ public class QuadCutsceneScript : MonoBehaviour
             ChapelSkipper.transform.position = new Vector2(4.77f, -16.31f);
 
             if (manager.GetBool("skipperDead"))
-                ChapelSkipper.SetActive(false); 
-           // player.transform.position = playerLunchSpawn.position;
+                ChapelSkipper.SetActive(false);
+            // player.transform.position = playerLunchSpawn.position;
         }
 
         if (GameManagerScript.instance.previousScene == "Chapel")
@@ -140,7 +165,7 @@ public class QuadCutsceneScript : MonoBehaviour
         }
         else if (GameManagerScript.instance.previousScene == "Ketrec")
         {
-            player.transform.position = playerKetRecSpawn.position; 
+            player.transform.position = playerKetRecSpawn.position;
         }
         else if (GameManagerScript.instance.previousScene == "Lunch")
         {
@@ -170,6 +195,13 @@ public class QuadCutsceneScript : MonoBehaviour
 
         if (manager.actionsRemaining == 5)
             player.transform.position = playerLunchSpawn.position;
+
+        if (coffeeGirl != null) coffeeGirl.SetActive(false);
+        if (creekArea != null) creekArea.SetActive(false);
+        if (creekCamera != null) creekCamera.gameObject.SetActive(false);
+        if (fadeOverlay != null) fadeOverlay.alpha = 0;
+        if (manager.IsPeriod("Afternoon") && manager.GetBool("lucaPath"))
+            SetupCreekingAfternoon();
     }
 
     public IEnumerator WillieDeath()
@@ -231,22 +263,22 @@ public class QuadCutsceneScript : MonoBehaviour
 
         yield return new WaitForSeconds(0.5f);
 
-        sprite.flipX = true; 
+        sprite.flipX = true;
         animator.SetBool("isMoving", true);
-        bc.enabled = false; 
+        bc.enabled = false;
 
-        Vector3 yDestination = new Vector3(playerPosition.position.x,  peter.transform.position.y,  playerPosition.position.z  );
+        Vector3 yDestination = new Vector3(playerPosition.position.x, peter.transform.position.y, playerPosition.position.z);
 
         while (Vector2.Distance(playerPosition.position, yDestination) > 0.05f)
         {
-            playerPosition.position = Vector3.MoveTowards( playerPosition.position, yDestination, 4f * Time.deltaTime );
+            playerPosition.position = Vector3.MoveTowards(playerPosition.position, yDestination, 4f * Time.deltaTime);
 
             yield return null;
         }
 
         playerPosition.position = yDestination;
 
-        Vector3 xDestination = new Vector3( peter.transform.position.x + 1f, peter.transform.position.y,  playerPosition.position.z );
+        Vector3 xDestination = new Vector3(peter.transform.position.x + 1f, peter.transform.position.y, playerPosition.position.z);
 
         //sprite.flipX = xDestination.x < playerPosition.position.x;
 
@@ -381,7 +413,8 @@ public class QuadCutsceneScript : MonoBehaviour
         //yield return new WaitUntil(() => !dialogueRunner.IsDialogueRunning);
         willieBox.enabled = true;
         player.inCutscene = false;
-        manager.SetFlag("skipperDead",true);
+        manager.SetFlag("skipperDead", true);
+
     }
 
     public IEnumerator WillieToChapel()
@@ -662,7 +695,7 @@ public class QuadCutsceneScript : MonoBehaviour
 
     public void removeSpeaker()
     {
-        Destroy(speaker); 
+        Destroy(speaker);
     }
 
 
@@ -727,4 +760,253 @@ public class QuadCutsceneScript : MonoBehaviour
         manager.SetFlag("hasSpikeballNet", true);
         spikeballNet.SetActive(false);
     }
+
+    private void Place(GameObject actor, Transform point, bool visible)
+    {
+        actor.transform.position = new Vector3(point.position.x, point.position.y, actor.transform.position.z);
+        actor.SetActive(visible);
+    }
+
+    // Set the existing Interactable's node without depending on its field name at compile time.
+    private void SetAfternoonNode(GameObject actor, string node)
+    {
+        InteractionScript interaction =
+            actor.GetComponentInChildren<InteractionScript>(true);
+
+        if (interaction != null)
+        {
+            interaction.dialogueNode = node;
+        }
+        else
+        {
+            Debug.LogError("No InteractionScript found on " + actor.name);
+        }
+    }
+
+    private void SetupCreekingAfternoon()
+    {
+        SetAfternoonNode(luca, "LucaAfternoon");
+        SetAfternoonNode(sam, "SamAfternoonCreeking");
+        SetAfternoonNode(peter, "PeterAfternoonCreeking");
+        SetAfternoonNode(luke, "LukeAfternoonCreeking");
+        SetAfternoonNode(coffeeGirl, "CoffeeGirlAfternoon");
+        InteractionScript willieInteraction =
+    willie.GetComponentInChildren<InteractionScript>(true);
+
+        if (willieInteraction != null)
+            willieInteraction.dialogueNode = "";
+
+        Place(luca, lucaAfternoonPosition, !manager.GetBool("lucaOfficeHours"));
+        Place(sam, samAfternoonPosition, manager.GetBool("samCreeking"));
+        Place(peter, peterAfternoonPosition, manager.GetBool("peterCreeking"));
+        Place(luke, lukeAfternoonPosition, manager.GetBool("lukeCreeking"));
+        Place(coffeeGirl, coffeeGirlSpawnPosition, false);
+        Place(spikeballNet, afternoonSpikeballPosition, manager.GetBool("hasSpikeballNet"));
+        spikeball.transform.position = afternoonSpikeballPosition.position + Vector3.right * .5f;
+        spikeball.SetActive(manager.GetBool("hasSpikeball"));
+    }
+
+    private IEnumerator MoveActor(GameObject actor, Vector3 destination)
+    {
+        if (!actor.activeInHierarchy) yield break;
+        destination.z = actor.transform.position.z;
+        Animator anim = actor.GetComponent<Animator>();
+        SpriteRenderer sprite = actor.GetComponent<SpriteRenderer>();
+        if (anim != null) anim.SetBool(actor == player.gameObject ? "isMoving" : "Moving", true);
+        if (sprite != null && Mathf.Abs(destination.x - actor.transform.position.x) > .01f)
+            sprite.flipX = destination.x < actor.transform.position.x;
+        while (Vector3.Distance(actor.transform.position, destination) > .05f)
+        {
+            actor.transform.position = Vector3.MoveTowards(actor.transform.position, destination, Mathf.Max(.1f, moveSpeed) * Time.deltaTime);
+            yield return null;
+        }
+        actor.transform.position = destination;
+        if (anim != null) anim.SetBool(actor == player.gameObject ? "isMoving" : "Moving", false);
+    }
+
+    public IEnumerator BeginProposal()
+    {
+        player.inCutscene = true;
+        coffeeGirl.SetActive(true);
+        yield return MoveActor(coffeeGirl, coffeeGirlProposalPosition.position);
+    }
+
+    public IEnumerator LucaEscape()
+    {
+        yield return MoveActor(luca, lucaEscapePosition.position);
+        luca.SetActive(false);
+    }
+
+    private IEnumerator Fade(float target)
+    {
+        if (fadeOverlay == null) { Debug.LogError("Assign Fade Overlay on GameManager."); yield break; }
+        float initial = fadeOverlay.alpha;
+        float elapsed = 0;
+        while (elapsed < fadeDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            fadeOverlay.alpha = Mathf.Lerp(initial, target, Mathf.Clamp01(elapsed / fadeDuration));
+            yield return null;
+        }
+        fadeOverlay.alpha = target;
+    }
+
+    public IEnumerator GoCreek(int outcome)
+    {
+        player.inCutscene = true;
+        GameObject[] group = { player.gameObject, luca, coffeeGirl, sam, peter, luke };
+        foreach (GameObject actor in group)
+            if (actor.activeInHierarchy) LockActor(actor);
+
+        if (outcome == 0)
+        {
+            GameObject[] carriers = { player.gameObject, sam, peter, luke };
+            Transform[] markers = { creekPlayerPosition, creekSamPosition, creekPeterPosition, creekLukePosition };
+            Vector3 center = luca.transform.position;
+            Vector3[] offsets = new Vector3[4];
+            int gathering = 0;
+            for (int i = 0; i < carriers.Length; i++)
+            {
+                offsets[i] = markers[i].position - creekLucaPosition.position;
+                offsets[i].z = 0;
+                gathering++;
+                StartCoroutine(WalkToExit(carriers[i], center + offsets[i], () => gathering--));
+            }
+            yield return new WaitUntil(() => gathering == 0);
+            SetMoving(luca, false);
+            yield return RotateActor(luca, carryAngle);
+            RaiseSprite(luca);
+            Vector3 destination = creekEntrancePosition.position;
+            destination.z = center.z;
+            Vector3 coffeeOffset = creekCoffeeGirlPosition.position - creekLucaPosition.position;
+            coffeeOffset.z = 0;
+            int following = 1;
+            StartCoroutine(WalkToExit(coffeeGirl, destination + coffeeOffset, () => following--));
+            foreach (GameObject carrier in carriers) SetMoving(carrier, true);
+            while (Vector3.Distance(center, destination) > .02f)
+            {
+                center = Vector3.MoveTowards(center, destination, Mathf.Max(.1f, carrySpeed) * Time.deltaTime);
+                SetXY(luca, center);
+                for (int i = 0; i < carriers.Length; i++) SetXY(carriers[i], center + offsets[i]);
+                yield return null;
+            }
+            foreach (GameObject carrier in carriers) SetMoving(carrier, false);
+            yield return new WaitUntil(() => following == 0);
+        }
+        else
+        {
+            int moving = 0;
+            for (int i = 0; i < group.Length; i++)
+            {
+                if (!group[i].activeInHierarchy) continue;
+                moving++;
+                StartCoroutine(WalkToExit(group[i], creekEntrancePosition.position + Vector3.right * ((i - 2) * .45f), () => moving--));
+            }
+            yield return new WaitUntil(() => moving == 0);
+        }
+        if (!manager.GetBool("skipperDead")) yield break;
+        yield return Fade(1);
+        creekArea.SetActive(true);
+        player.transform.localScale *= creekCharacterScale;
+        luca.transform.localScale *= creekCharacterScale;
+        coffeeGirl.transform.localScale *= creekCharacterScale;
+        sam.transform.localScale *= creekCharacterScale;
+        peter.transform.localScale *= creekCharacterScale;
+        luke.transform.localScale *= creekCharacterScale;
+        Place(player.gameObject, creekPlayerPosition, true);
+        Place(luca, creekLucaPosition, outcome == 0);
+        Place(coffeeGirl, creekCoffeeGirlPosition, outcome != 2);
+        Place(sam, creekSamPosition, manager.GetBool("samCreeking"));
+        Place(peter, creekPeterPosition, manager.GetBool("peterCreeking"));
+        Place(luke, creekLukePosition, manager.GetBool("lukeCreeking"));
+        // Disable Quad follow/clamping and use a dedicated creek camera.
+        cameraScript.enabled = false;
+        Camera quadCamera = cameraScript.GetComponent<Camera>();
+        if (quadCamera == null) quadCamera = Camera.main;
+        if (quadCamera != null) quadCamera.enabled = false;
+        creekCamera.gameObject.SetActive(true);
+        creekCamera.enabled = true;
+        yield return null;
+        yield return Fade(0);
+    }
+
+    private IEnumerator WalkToExit(GameObject actor, Vector3 point, System.Action finished)
+    {
+        yield return MoveActor(actor, point);
+        finished();
+    }
+
+    private void LockActor(GameObject actor)
+    {
+        foreach (Collider2D collider in actor.GetComponentsInChildren<Collider2D>())
+            collider.enabled = false;
+        Rigidbody2D body = actor.GetComponent<Rigidbody2D>();
+        if (body != null) { body.linearVelocity = Vector2.zero; body.simulated = false; }
+    }
+
+    private void SetXY(GameObject actor, Vector3 position)
+    {
+        position.z = actor.transform.position.z;
+        actor.transform.position = position;
+    }
+
+    private void SetMoving(GameObject actor, bool moving)
+    {
+        Animator anim = actor.GetComponent<Animator>();
+        if (anim != null) anim.SetBool(actor == player.gameObject ? "isMoving" : "Moving", moving);
+    }
+
+    private void RaiseSprite(GameObject actor)
+    {
+        SpriteRenderer sprite = actor.GetComponent<SpriteRenderer>();
+        if (sprite != null) sprite.sortingOrder += carrySortingBoost;
+    }
+
+    private IEnumerator RotateActor(GameObject actor, float angle)
+    {
+        Quaternion start = actor.transform.rotation;
+        Quaternion end = Quaternion.Euler(0, 0, angle);
+        float elapsed = 0;
+        while (elapsed < .25f)
+        {
+            elapsed += Time.deltaTime;
+            actor.transform.rotation = Quaternion.Slerp(start, end, Mathf.Clamp01(elapsed / .25f));
+            yield return null;
+        }
+        actor.transform.rotation = end;
+    }
+
+    private IEnumerator Toss(GameObject actor)
+    {
+        LockActor(actor);
+        SetMoving(actor, false);
+        if (actor != luca) RaiseSprite(actor);
+        yield return RotateActor(actor, carryAngle);
+        Vector3 start = actor.transform.position;
+        Vector3 end = creekWaterPosition.position;
+        end.z = start.z;
+        Vector3 direction = (end - start).normalized;
+        float elapsed = 0;
+        while (elapsed < 1.2f)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / 1.2f);
+            actor.transform.position = start + direction * Mathf.Sin(t * Mathf.PI * 4f) * swingDistance;
+            yield return null;
+        }
+        elapsed = 0;
+        while (elapsed < .65f)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / .65f);
+            actor.transform.position = Vector3.Lerp(start, end, t) + Vector3.up * Mathf.Sin(t * Mathf.PI) * 1.2f;
+            actor.transform.rotation = Quaternion.Euler(0, 0, Mathf.Lerp(carryAngle, 0, t));
+            yield return null;
+        }
+        actor.transform.position = end;
+        actor.transform.rotation = Quaternion.identity;
+    }
+    public IEnumerator ThrowLuca() { yield return Toss(luca); }
+    public IEnumerator ThrowCoffeeGirl() { yield return Toss(coffeeGirl); }
+    public IEnumerator ThrowPlayer() { yield return Toss(player.gameObject); }
 }

@@ -118,13 +118,20 @@ Ginger: OW! OH YOU'RE DEAD!
 <<endif>>
 ===
 
+
 title: PunchWithLuke
 ---
 Luke: IS THAT THE WINDOW'S LOVER?!
 <<PunchWithLuke>>
 <<set $gingerDefeated = true>>
+
+<<if getBool("creekingPlan") and !getBool("lukeCreeking")>>
+    <<jump LukeLunch>>
+<<endif>>
+
 <<stop>>
 ===
+
 
 title: PunchWithoutLuke
 ---
