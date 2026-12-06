@@ -1,0 +1,142 @@
+﻿title: LucaAfternoon
+---
+<<if getBool("creekingComplete")>>
+    Luca: Thanks again!
+    <<stop>>
+<<endif>>
+Luca: Dude, this is it! Are we ready?
+-> Let's do this!
+    <<if !getBool("lucaKnowsQuad") or !getBool("coffeeGirlInvited") or !getBool("hasSpikeball") or !getBool("hasSpikeballNet")>>
+        Luca: Dude, we never finished setting up the plan!
+        <<gameOver "You weren't ready for the proposal.">>
+        <<stop>>
+    <<endif>>
+    <<BeginProposal>>
+    Coffee Girl: Hey guys! Ready to play spikeball?
+    Luca: Actually, there's something I wanted to ask you...
+    Luca: Will you marry me?
+    Coffee Girl: YES! OF COURSE!
+    <<if !getBool("creekingPlan")>>
+        <<gameOver "You never arranged the creeking.">>
+        <<stop>>
+    <<endif>>
+    Coffee Girl: ALRIGHT BOYS, GET HIM!
+    <<if getBool("lucaKnowsCreeking")>>
+        Luca: HA! I knew about this!
+        <<LucaEscape>>
+        Coffee Girl: YOU TOLD HIM, DIDN'T YOU?!
+        <<jump CreekRevenge>>
+    <<elseif !getBool("samCreeking") or !getBool("peterCreeking") or !getBool("lukeCreeking")>>
+        You try to lift Luca, but there aren't enough people.
+        Luca: WHAT ARE YOU GUYS DOING?!
+        <<LucaEscape>>
+        Coffee Girl: YOU HAD ONE JOB!
+        <<jump CreekRevenge>>
+    <<endif>>
+    Luca: WAIT WAIT WAIT!
+    Coffee Girl: GET HIM TO THE CREEK!
+    <<GoCreek 0>>
+    <<if !getBool("skipperDead")>>
+        <<jump WillieBlocksCreek>>
+    <<endif>>
+    <<jump CreekLuca>>
+-> Give me a minute.
+    <<stop>>
+===
+title: SamAfternoonCreeking
+---
+<<if getBool("lucaOfficeHours")>>
+    <<jump LucaMissing>>
+<<endif>>
+Sam: Just give us the signal and we'll grab him!
+<<stop>>
+===
+title: PeterAfternoonCreeking
+---
+<<if getBool("lucaOfficeHours")>>
+    <<jump LucaMissing>>
+<<endif>>
+Peter: This is gonna be hilarious!
+<<stop>>
+===
+title: LukeAfternoonCreeking
+---
+<<if getBool("lucaOfficeHours")>>
+    <<jump LucaMissing>>
+<<endif>>
+Luke: I'm ready whenever you are!
+<<stop>>
+===
+title: LucaMissing
+---
+So... where's Luca?
+-> He's in office hours.
+    Seriously?! We came all the way out here for nothing?!
+    Well, somebody's getting creeked today...
+    <<GoCreek 2>>
+    <<if !getBool("skipperDead")>>
+        Everyone looks at you in disappointment. Willie is blocking the path.
+        <<gameOver "Willie was blocking the path to the creek.">>
+        <<stop>>
+    <<endif>>
+    <<ThrowPlayer>>
+    Unfortunately, you never learned how to swim.
+    <<gameOver "You should've gotten Luca out of office hours!">>
+    <<stop>>
+-> I'll be right back.
+    <<stop>>
+===
+title: CreekRevenge
+---
+Coffee Girl: Well, someone's getting creeked today...
+<<GoCreek 1>>
+<<if !getBool("skipperDead")>>
+    <<jump WillieBlocksCreek>>
+<<endif>>
+<<jump CreekPlayerRevenge>>
+===
+title: WillieBlocksCreek
+---
+Everyone stops. Willie is blocking the path.
+Coffee Girl: Seriously?! We can't even get to the creek?!
+Everyone looks at you in disappointment.
+<<gameOver "Willie was blocking the path to the creek.">>
+<<stop>>
+===
+title: CreekLuca
+---
+Coffee Girl: THREE! TWO! ONE!
+<<ThrowLuca>>
+Luca: THAT'S FREEZING!
+Coffee Girl: Alright, where's his towel?
+<<if !getBool("hasTowel")>>
+    Coffee Girl: ARE YOU SERIOUS?!
+    Luca: Hey, if I have to be soaking wet, so do you!
+    <<ThrowCoffeeGirl>>
+    Coffee Girl: LUCA!!! THIS IS ALL YOUR FAULT!
+    <<jump CreekPlayerRevenge>>
+<<endif>>
+You hand Coffee Girl the makeshift towel.
+Coffee Girl: Is this made out of napkins?
+Peter: IT WAS MY IDEA!
+Luca: Honestly, I'll take anything at this point.
+Luca: Seriously, man. Couldn't have done it without you.
+Coffee Girl: Thank you so much!
+<<setBool "creekingComplete" true>>
+Successful Creeking!
+<<stop>>
+===
+title: CreekPlayerRevenge
+---
+Coffee Girl: GET IN HERE!
+<<ThrowPlayer>>
+Unfortunately, you never learned how to swim.
+<<gameOver "You got creeked instead!">>
+<<stop>>
+===
+
+title: CoffeeGirlAfternoon
+---
+Coffee Girl: So, are we playing spikeball or what?
+<<stop>>
+===

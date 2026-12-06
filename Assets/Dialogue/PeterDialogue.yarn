@@ -43,8 +43,14 @@ Peter is taking his notes, paying you no mind...
 <<stop>>
 ===
 
+
+
 title: PeterLunch
 ---
+<<if getBool("peterCreeking")>>
+    <<jump PeterCreeking>>
+<<endif>>
+
 <<if $gavePeterFood>>
     Peter: Thanks again for the Cowfila! You saved my life!
     <<stop>>
@@ -65,7 +71,38 @@ title: PeterLunch
         <<jump helpPeterLunch>>
     -> Grown man btw.
         <<stop>>
+    -> Don't care, we're creeking Luca. <<if getBool("creekingPlan")>>
+        <<jump PeterCreeking>>
 <<endif>>
+===
+
+
+title: PeterCreeking
+---
+<<if getBool("peterCreeking")>>
+    <<if getBool("hasTowel")>>
+        Peter: You actually made a towel out of napkins? That's incredible.
+        Peter: I'll see you on the Quad after lunch!
+    <<else>>
+        Peter: Don't forget about the napkins! I'm sure there's enough around here to make a towel.
+    <<endif>>
+    <<stop>>
+<<endif>>
+
+Peter: WAIT, ACTUALLY?!
+
+-> \[ACTION\] Wanna help creek him after he proposes?
+    Peter: DUDE, YES!
+    Peter: I'll meet you on the Quad after lunch! Does Coffee Girl have a towel for him?
+    -> Not yet. Any idea where I can get one for her?
+        Peter: Hmmmm... Well, there are a bunch of napkins around here. If you get enough of them, that's basically a towel, right?
+        -> That's definitely how towels work.
+            Peter: Exactly! Glad we're on the same page.
+            <<setBool "peterCreeking" true>>
+            <<useAction>>
+            <<stop>>
+-> Just thought you should know.
+    <<stop>>
 ===
 
 title: helpPeterLunch

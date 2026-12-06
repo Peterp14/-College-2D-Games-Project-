@@ -8,7 +8,9 @@ public class InteractionScript : MonoBehaviour
 
     public void Interact()
     {
-        if (dialogueRunner != null && !dialogueRunner.IsDialogueRunning)
+        if (dialogueRunner != null &&
+            !dialogueRunner.IsDialogueRunning &&
+            !string.IsNullOrEmpty(dialogueNode))
         {
             dialogueRunner.StartDialogue(dialogueNode);
         }

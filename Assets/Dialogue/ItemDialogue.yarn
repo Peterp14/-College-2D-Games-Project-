@@ -99,3 +99,25 @@ title: SpikeballNet
     <<stop>>
 <<endif>>
 ===
+
+
+title: NapkinDispenser
+---
+<<if getBool("hasTowel")>>
+    You've taken enough napkins.
+    <<stop>>
+<<endif>>
+
+There is a dispenser full of napkins.
+
+-> \[ACTION\] Take an unreasonable amount of napkins. <<if getBool("peterCreeking")>>
+    You take nearly every napkin in the dispenser and fold them together.
+    Somehow, you've managed to make something resembling a towel.
+    <<setBool "hasTowel" true>>
+    <<useAction>>
+    <<stop>>
+-> Leave it.
+    <<stop>>
+===
+
+

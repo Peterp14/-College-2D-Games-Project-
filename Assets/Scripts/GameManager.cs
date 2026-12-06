@@ -34,9 +34,9 @@ public class GameManagerScript : MonoBehaviour
     public GameObject pause;
 
     AudioSource aSource;
-    public AudioClip actionSound; 
+    public AudioClip actionSound;
 
-    private bool paused = false; 
+    private bool paused = false;
     private bool eventRunning = false;
     private bool checkpointPending = false;
     private bool restartingPeriod = false;
@@ -56,7 +56,7 @@ public class GameManagerScript : MonoBehaviour
         { "teacherDistractedAt", -1 },
         { "teacherSeesPlayer", true },
         { "scheduledMeeting", false }, //should be false
-        { "friendedLuke", false }, //should be false 
+        { "friendedLuke", true }, //should be false 
         { "guyhasLunch", false },
         { "starving", true },
         { "peterCredit", false }, //should be false 
@@ -87,11 +87,15 @@ public class GameManagerScript : MonoBehaviour
         { "coffeeGirlInvited", true }, //should be false
         { "lucaKnowsQuad", true }, //should be false
         { "lucaOfficeHours", false }, //should be true 
-        { "lukeCreeking", false },
-        { "spikeballPlan", false },
-        { "hasSpikeballNet", false },
-        { "hasSpikeball", false },
-        { "samCreeking", false }
+        { "lukeCreeking", true }, //f
+        { "spikeballPlan", true }, //f
+        { "hasSpikeballNet", true }, //f
+        { "hasSpikeball", true }, //f
+        { "samCreeking", true }, //f
+        { "peterCreeking", true },
+        { "hasTowel", true },
+        { "lucaKnowsCreeking", false },
+        { "creekingComplete", false },
     };
 
 
@@ -162,7 +166,6 @@ public class GameManagerScript : MonoBehaviour
     //Grab neccisary elements on a scene load, gives yarn spinner methods and vars to use
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        
 
         if (FindFirstObjectByType<DialogueRunner>() != null)
         {
@@ -326,7 +329,7 @@ public class GameManagerScript : MonoBehaviour
         if (currentPeriod == TimePeriod.Afternoon && GetBool("willieSeenEvidence") && SceneManager.GetActiveScene().name == "Quad" && !GetBool("willieInChapel"))
         {
             StartCoroutine(WaitForEvent(quadCutscenes.WillieToChapel()));
-            SetFlag("willieInChapel", true); 
+            SetFlag("willieInChapel", true);
         }
 
         if (currentPeriod == TimePeriod.EndOfDay && actionsRemaining == 4)
@@ -376,7 +379,7 @@ public class GameManagerScript : MonoBehaviour
     private IEnumerator WaitForEvent(IEnumerator nextEvent)
     {
         // Wait until no other event, dialogue, or cutscene is running
-        yield return new WaitUntil(() => !eventRunning && !dialogueRunner.IsDialogueRunning && !player.inCutscene );
+        yield return new WaitUntil(() => !eventRunning && !dialogueRunner.IsDialogueRunning && !player.inCutscene);
 
         // Set true so the event that is waiting can then run with no interuptions 
         eventRunning = true;
@@ -577,11 +580,11 @@ public class GameManagerScript : MonoBehaviour
         }
 
         if (dialogueRunner != null && dialogueRunner.IsDialogueRunning)
-                {
-                    dialogueRunner.Stop();
-                }
+        {
+            dialogueRunner.Stop();
+        }
 
-            Time.timeScale = 1f;
+        Time.timeScale = 1f;
 
         // Hide the Game Over screen
         gameOver.SetActive(false);
@@ -620,17 +623,17 @@ public class GameManagerScript : MonoBehaviour
     {
         Time.timeScale = 0f;
         pause.SetActive(true);
-        paused = true; 
+        paused = true;
     }
 
     public void UnPause()
     {
         Time.timeScale = 1f;
         pause.SetActive(false);
-        paused = false; 
+        paused = false;
     }
 
-  
+
 }
 
 //Stores the information needed to restart a time period
