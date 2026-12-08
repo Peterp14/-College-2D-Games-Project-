@@ -20,6 +20,7 @@ public class ActionUIScript : MonoBehaviour
     public GameObject spikeball;
     public GameObject milk;
     public GameObject towel;
+    public GameObject itemDrawer;
 
     private DialogueRunner _dialogue;
     private bool showingItems = false;
@@ -63,6 +64,7 @@ public class ActionUIScript : MonoBehaviour
     void UpdateItems()
     {
         // [TODO] indicate different types of paper
+        itemDrawer.SetActive(showingItems);
         paper.SetActive(showingItems && (0 != (int)GameManagerScript.instance.flags["hasPaper"]));
         chapelPass.SetActive(showingItems && (bool) GameManagerScript.instance.flags["hasChapelPass"]);
         chapelCredits.SetActive(showingItems && (0 != (int) GameManagerScript.instance.flags["currentCredits"]));
