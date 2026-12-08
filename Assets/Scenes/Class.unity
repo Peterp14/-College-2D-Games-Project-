@@ -5055,57 +5055,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractionScript
   dialogueNode: CoffeeClass
   dialogueRunner: {fileID: 428309557}
---- !u!61 &1789727560
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1789727558}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2.67, y: 3.96}
-    newSize: {x: 2.67, y: 3.96}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 2.67, y: 3.96}
-  m_EdgeRadius: 0
---- !u!4 &1789727562 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4799391079825678276, guid: 8b74c36ae69950341b1b3a8aae2cf878, type: 3}
-  m_PrefabInstance: {fileID: 7702876910114494629}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1800206598
 GameObject:
   m_ObjectHideFlags: 0
@@ -5132,11 +5081,11 @@ Transform:
   m_GameObject: {fileID: 1800206598}
   serializedVersion: 2
   m_LocalRotation: {x: 0.2588191, y: 0.9659258, z: -0, w: 0}
-  m_LocalPosition: {x: -0.48, y: -1.64, z: 0}
-  m_LocalScale: {x: 1.9211352, y: 1.2296982, z: 1}
+  m_LocalPosition: {x: 5.9081, y: 3.4377, z: 0}
+  m_LocalScale: {x: 0.93693763, y: 0.37093544, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1789727562}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 30}
 --- !u!331 &1800206600
 SpriteMask:
@@ -6160,12 +6109,20 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4799391079825678276, guid: 8b74c36ae69950341b1b3a8aae2cf878, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4799391079825678276, guid: 8b74c36ae69950341b1b3a8aae2cf878, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4799391079825678276, guid: 8b74c36ae69950341b1b3a8aae2cf878, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5.98
+      value: 5.97
       objectReference: {fileID: 0}
     - target: {fileID: 4799391079825678276, guid: 8b74c36ae69950341b1b3a8aae2cf878, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4.19
+      value: 4.1
       objectReference: {fileID: 0}
     - target: {fileID: 4799391079825678276, guid: 8b74c36ae69950341b1b3a8aae2cf878, type: 3}
       propertyPath: m_LocalPosition.z
@@ -6199,20 +6156,31 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6021195145035248396, guid: 8b74c36ae69950341b1b3a8aae2cf878, type: 3}
+      propertyPath: m_Size.x
+      value: 0.80911833
+      objectReference: {fileID: 0}
+    - target: {fileID: 6021195145035248396, guid: 8b74c36ae69950341b1b3a8aae2cf878, type: 3}
+      propertyPath: m_Size.y
+      value: 1.1260421
+      objectReference: {fileID: 0}
+    - target: {fileID: 6021195145035248396, guid: 8b74c36ae69950341b1b3a8aae2cf878, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.015129358
+      objectReference: {fileID: 0}
+    - target: {fileID: 6021195145035248396, guid: 8b74c36ae69950341b1b3a8aae2cf878, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.020286828
+      objectReference: {fileID: 0}
     - target: {fileID: 6040891873261463946, guid: 8b74c36ae69950341b1b3a8aae2cf878, type: 3}
       propertyPath: m_Name
       value: CoffeeGirl
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 8896258729884095210, guid: 8b74c36ae69950341b1b3a8aae2cf878, type: 3}
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 4799391079825678276, guid: 8b74c36ae69950341b1b3a8aae2cf878, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1800206599}
+    m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6040891873261463946, guid: 8b74c36ae69950341b1b3a8aae2cf878, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1789727560}
     - targetCorrespondingSourceObject: {fileID: 6040891873261463946, guid: 8b74c36ae69950341b1b3a8aae2cf878, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1789727559}
@@ -6239,3 +6207,4 @@ SceneRoots:
   - {fileID: 1823325009}
   - {fileID: 7702876910114494629}
   - {fileID: 660917469}
+  - {fileID: 1800206599}
