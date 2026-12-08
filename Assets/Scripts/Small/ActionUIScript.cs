@@ -22,6 +22,8 @@ public class ActionUIScript : MonoBehaviour
     public GameObject towel;
     public GameObject itemDrawer;
 
+    public GameObject paperCrumbled; 
+
     private DialogueRunner _dialogue;
     private bool showingItems = false;
 
@@ -65,7 +67,8 @@ public class ActionUIScript : MonoBehaviour
     {
         // [TODO] indicate different types of paper
         itemDrawer.SetActive(showingItems);
-        paper.SetActive(showingItems && (0 != (int)GameManagerScript.instance.flags["hasPaper"]));
+        paper.SetActive(showingItems && (1 == (int)GameManagerScript.instance.flags["hasPaper"]));
+        paperCrumbled.SetActive(showingItems && (2 == (int)GameManagerScript.instance.flags["hasPaper"]));
         chapelPass.SetActive(showingItems && (bool) GameManagerScript.instance.flags["hasChapelPass"]);
         chapelCredits.SetActive(showingItems && (0 != (int) GameManagerScript.instance.flags["currentCredits"]));
         chapelCreditCount.text = $"{(int) GameManagerScript.instance.flags["currentCredits"]} x";
