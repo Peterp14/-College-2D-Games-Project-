@@ -1,4 +1,4 @@
-using Unity.VisualScripting.Antlr3.Runtime;
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -8,13 +8,14 @@ public class MainMenuManagerScript : MonoBehaviour
 {
     [SerializeField] private GameObject chapelPass;
     [SerializeField] private GameObject personalSpeaker;
+    [SerializeField] private GameObject oldPhoto;
 
     private Toggle usingChapelPass;
     private Toggle usingSpeaker;
-
+    private Toggle usingPhoto;
 
     public GameObject instructionScreen;
-    public GameObject mainScreen; 
+    public GameObject mainScreen;
 
     private void Start()
     {
@@ -28,6 +29,12 @@ public class MainMenuManagerScript : MonoBehaviour
         if (PlayerPrefs.GetInt("PersonalSpeaker") == 0)
         {
             personalSpeaker.SetActive(false);
+        }
+
+        usingPhoto = oldPhoto.GetComponentInChildren<Toggle>();
+        if (PlayerPrefs.GetInt("hasPhoto") == 0)
+        {
+            oldPhoto.SetActive(false);
         }
     }
 
@@ -59,6 +66,17 @@ public class MainMenuManagerScript : MonoBehaviour
             PlayerPrefs.SetInt("usingSpeaker", 0);
         }
 
+        if (PlayerPrefs.GetInt("hasPhoto") == 1 && usingPhoto.isOn)
+        {
+            PlayerPrefs.SetInt("usingPhoto", 1);
+        }
+        else
+        {
+            PlayerPrefs.SetInt("usingPhoto", 0);
+        }
+
+        PlayerPrefs.Save();
+
         SceneManager.LoadScene("Hall");
     }
 
@@ -66,13 +84,11 @@ public class MainMenuManagerScript : MonoBehaviour
     {
         mainScreen.SetActive(false);
         instructionScreen.SetActive(true);
-
     }
+
     public void Back()
     {
         instructionScreen.SetActive(false);
         mainScreen.SetActive(true);
     }
-
-
 }

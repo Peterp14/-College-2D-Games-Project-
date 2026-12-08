@@ -6,7 +6,7 @@
 
 <<if isPeriod("Afternoon")>>
     Chapel Skipper: Don't snitch please!
-    -> Snitch.
+    -> \[ACTION\] Snitch.
         Chapel Skipper: How could you! It's joever!
         <<useAction>>
         <<Snitching>>

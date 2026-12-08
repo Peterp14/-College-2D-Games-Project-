@@ -50,7 +50,7 @@ public class GameManagerScript : MonoBehaviour
     {
         { "hasChapelPass", true }, //should be false
         { "PersonalSpeaker", false },
-        { "hasItem2", false },
+        { "hasPhoto", false },
         { "hasPaper", 0 },
         { "teacherDistracted", false },
         { "teacherDistractedAt", -1 },
@@ -82,19 +82,19 @@ public class GameManagerScript : MonoBehaviour
         { "samKnockedOut", false }, //should be false
         { "hasMilk", false }, //should be false
 
-        { "lucaPath", true },
-        { "creekingPlan", true }, //should be false
-        { "coffeeGirlInvited", true }, //should be false
-        { "lucaKnowsQuad", true }, //should be false
+        { "lucaPath", false },
+        { "creekingPlan", false }, //should be false
+        { "coffeeGirlInvited", false }, //should be false
+        { "lucaKnowsQuad", false }, //should be false
         { "lucaOfficeHours", false }, //should be true 
-        { "lukeCreeking", true }, //f
-        { "spikeballPlan", true }, //f
-        { "hasSpikeballNet", true }, //f
-        { "hasSpikeball", true }, //f
-        { "samCreeking", true }, //f
-        { "peterCreeking", true },
-        { "hasTowel", true },
-        { "lucaKnowsCreeking", false },
+        { "lukeCreeking", false }, //f
+        { "spikeballPlan", false }, //f
+        { "hasSpikeballNet", false }, //f
+        { "hasSpikeball", false }, //f
+        { "samCreeking", false }, //f
+        { "peterCreeking", false }, //f
+        { "hasTowel", false }, //f
+        { "lucaKnowsCreeking", false }, //f
         { "creekingComplete", false },
     };
 
@@ -108,6 +108,10 @@ public class GameManagerScript : MonoBehaviour
         if (PlayerPrefs.HasKey("usingSpeaker") && PlayerPrefs.GetInt("usingSpeaker") == 1)
         {
             SetFlag("PersonalSpeaker", true);
+        }
+        if (PlayerPrefs.GetInt("usingPhoto", 0) == 1)
+        {
+            SetFlag("hasPhoto", true);
         }
     }
 
@@ -332,16 +336,28 @@ public class GameManagerScript : MonoBehaviour
             SetFlag("willieInChapel", true);
         }
 
-        if (currentPeriod == TimePeriod.EndOfDay && actionsRemaining == 4)
+
+        if (currentPeriod == TimePeriod.EndOfDay &&actionsRemaining == 4 && hallEndOfDayCutscenes != null)
         {
-            if (!GetBool("samKnockedOut"))
-                StartCoroutine(WaitForEvent(hallEndOfDayCutscenes.SamHello()));
-            else
+            if (GetBool("creekingComplete"))
             {
-                StartCoroutine(WaitForEvent(hallEndOfDayCutscenes.EndOfDayComplete()));
+                // Mission 3 completed
+                StartCoroutine(WaitForEvent( hallEndOfDayCutscenes.EndOfDayComplete()));
+            }
+            else if (!GetBool("hasChapelPass"))
+            {
+                // Mission 1 - Sam checks your chapel credits
+                StartCoroutine(WaitForEvent(hallEndOfDayCutscenes.SamHello()));
+            }
+            else if (GetBool("samKnockedOut"))
+            {
+                // Mission 2 completed
                 SetFlag("PersonalSpeaker", true);
+
+                StartCoroutine(WaitForEvent( hallEndOfDayCutscenes.EndOfDayComplete()));
             }
         }
+
 
         if (currentPeriod == TimePeriod.Chapel && GetBool("postersHung") && actionsRemaining == 4)
         {
@@ -608,6 +624,11 @@ public class GameManagerScript : MonoBehaviour
         if (GetBool("PersonalSpeaker"))
         {
             PlayerPrefs.SetInt("PersonalSpeaker", 1);
+            PlayerPrefs.Save();
+        }
+        if (GetBool("hasPhoto") && GetBool("creekingComplete"))
+        {
+            PlayerPrefs.SetInt("hasPhoto", 1);
             PlayerPrefs.Save();
         }
 

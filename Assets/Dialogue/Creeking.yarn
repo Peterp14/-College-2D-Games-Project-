@@ -1,4 +1,5 @@
-﻿title: LucaAfternoon
+﻿
+title: LucaAfternoon
 ---
 <<if getBool("creekingComplete")>>
     Luca: Thanks again!
@@ -27,6 +28,7 @@ Luca: Dude, this is it! Are we ready?
         Coffee Girl: YOU TOLD HIM, DIDN'T YOU?!
         <<jump CreekRevenge>>
     <<elseif !getBool("samCreeking") or !getBool("peterCreeking") or !getBool("lukeCreeking")>>
+        <<FailedLift>>
         You try to lift Luca, but there aren't enough people.
         Luca: WHAT ARE YOU GUYS DOING?!
         <<LucaEscape>>
@@ -43,6 +45,7 @@ Luca: Dude, this is it! Are we ready?
 -> Give me a minute.
     <<stop>>
 ===
+
 title: SamAfternoonCreeking
 ---
 <<if getBool("lucaOfficeHours")>>
@@ -51,6 +54,7 @@ title: SamAfternoonCreeking
 Sam: Just give us the signal and we'll grab him!
 <<stop>>
 ===
+
 title: PeterAfternoonCreeking
 ---
 <<if getBool("lucaOfficeHours")>>
@@ -59,6 +63,7 @@ title: PeterAfternoonCreeking
 Peter: This is gonna be hilarious!
 <<stop>>
 ===
+
 title: LukeAfternoonCreeking
 ---
 <<if getBool("lucaOfficeHours")>>
@@ -67,6 +72,7 @@ title: LukeAfternoonCreeking
 Luke: I'm ready whenever you are!
 <<stop>>
 ===
+
 title: LucaMissing
 ---
 So... where's Luca?
@@ -83,26 +89,16 @@ So... where's Luca?
     Unfortunately, you never learned how to swim.
     <<gameOver "You should've gotten Luca out of office hours!">>
     <<stop>>
--> I'll be right back.
-    <<stop>>
 ===
+
 title: CreekRevenge
 ---
 Coffee Girl: Well, someone's getting creeked today...
+Coffee Girl suddenly gains the strengh of 20 men.
 <<GoCreek 1>>
-<<if !getBool("skipperDead")>>
-    <<jump WillieBlocksCreek>>
-<<endif>>
 <<jump CreekPlayerRevenge>>
 ===
-title: WillieBlocksCreek
----
-Everyone stops. Willie is blocking the path.
-Coffee Girl: Seriously?! We can't even get to the creek?!
-Everyone looks at you in disappointment.
-<<gameOver "Willie was blocking the path to the creek.">>
-<<stop>>
-===
+
 title: CreekLuca
 ---
 Coffee Girl: THREE! TWO! ONE!
@@ -111,21 +107,28 @@ Luca: THAT'S FREEZING!
 Coffee Girl: Alright, where's his towel?
 <<if !getBool("hasTowel")>>
     Coffee Girl: ARE YOU SERIOUS?!
-    Luca: Hey, if I have to be soaking wet, so do you!
+    Luca: Hey, if I have to be soaking wet, so do you! 
+    Luca: Oh and I'm a Jedi by the way. 
     <<ThrowCoffeeGirl>>
-    Coffee Girl: LUCA!!! THIS IS ALL YOUR FAULT!
+    Coffee Girl: THIS IS ALL YOUR FAULT! THROW HIM IN! 
     <<jump CreekPlayerRevenge>>
 <<endif>>
 You hand Coffee Girl the makeshift towel.
 Coffee Girl: Is this made out of napkins?
 Peter: IT WAS MY IDEA!
 Luca: Honestly, I'll take anything at this point.
+Luca: Wait, what's this? There's something in the water.
+Luca: Huh... looks like an old photo of Stephen with claw marks on it...
+Luca: Here, you can hold onto this. 
+You received a new permanent item! Old Photo
+<<setBool "hasPhoto" true>>
 Luca: Seriously, man. Couldn't have done it without you.
 Coffee Girl: Thank you so much!
 <<setBool "creekingComplete" true>>
-Successful Creeking!
+<<FinishCreeking>>
 <<stop>>
 ===
+
 title: CreekPlayerRevenge
 ---
 Coffee Girl: GET IN HERE!
@@ -140,3 +143,15 @@ title: CoffeeGirlAfternoon
 Coffee Girl: So, are we playing spikeball or what?
 <<stop>>
 ===
+title: WillieBlocksCreek
+---
+Everyone stops. Willie is blocking the path.
+Coffee Girl: Uhhh, can we pass by Mr. Willie? 
+Willie: Grrrrr...
+Coffee Girl: OK! I value my life too much for this, sorry Luca it's over between us! 
+Luca: NOOOOOO! 
+<<gameOver "Willie was blocking the path to the creek.">>
+<<stop>>
+===
+
+
