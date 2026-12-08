@@ -1,5 +1,7 @@
+using System;
 using TMPro;
 using UnityEngine;
+using Yarn.Unity;
 
 public class ActionUIScript : MonoBehaviour
 {
@@ -18,10 +20,15 @@ public class ActionUIScript : MonoBehaviour
     public GameObject spikeball;
     public GameObject milk;
     public GameObject towel;
+    public GameObject itemDrawer;
+
+    private DialogueRunner _dialogue;
+    private bool showingItems = false;
 
     void Start()
     {
         UpdateActions();
+        _dialogue = FindAnyObjectByType<DialogueRunner>();
     }
 
     void Update()
@@ -53,20 +60,39 @@ public class ActionUIScript : MonoBehaviour
     }
 
     // [TODO] sprites instead of generic squares?
-    // [TODO] implement hide / stow of items drawer
     // [TODO] provide background for items to be more visible (see BTD6 for example)
     void UpdateItems()
     {
         // [TODO] indicate different types of paper
-        paper.SetActive(0 != (int)GameManagerScript.instance.flags["hasPaper"]);
-        chapelPass.SetActive((bool) GameManagerScript.instance.flags["hasChapelPass"]);
-        chapelCredits.SetActive(0 != (int) GameManagerScript.instance.flags["currentCredits"]);
-        chapelCreditCount.text = $"{(int) GameManagerScript.instance.flags["currentCredits"]}";
-        speaker.SetActive((bool) GameManagerScript.instance.flags["speakerStolen"]);
-        posters.SetActive((bool) GameManagerScript.instance.flags["posters"]);
-        // food.SetActive(); // [TODO] get from dialogue variable?
-        spikeball.SetActive((bool) GameManagerScript.instance.flags["hasSpikeballNet"]);
-        milk.SetActive((bool) GameManagerScript.instance.flags["hasMilk"]);
-        towel.SetActive((bool) GameManagerScript.instance.flags["hasTowel"]);
+        itemDrawer.SetActive(showingItems);
+        paper.SetActive(showingItems && (0 != (int)GameManagerScript.instance.flags["hasPaper"]));
+        chapelPass.SetActive(showingItems && (bool) GameManagerScript.instance.flags["hasChapelPass"]);
+        chapelCredits.SetActive(showingItems && (0 != (int) GameManagerScript.instance.flags["currentCredits"]));
+        chapelCreditCount.text = $"{(int) GameManagerScript.instance.flags["currentCredits"]} x";
+        speaker.SetActive(showingItems && (bool) GameManagerScript.instance.flags["speakerStolen"]);
+        posters.SetActive(showingItems && (bool) GameManagerScript.instance.flags["posters"]);
+        _dialogue.VariableStorage.TryGetValue("$gotGregsFood", out bool gotGregsFood);
+        _dialogue.VariableStorage.TryGetValue("$boughtMeal", out bool boughtMeal);
+        _dialogue.VariableStorage.TryGetValue("$gavePeterFood", out bool gavePeterFood);
+        bool starving = (bool) GameManagerScript.instance.flags["starving"];
+        int foodCount = 0;
+        if (gotGregsFood)
+            foodCount++;
+        if (boughtMeal)
+            foodCount++;
+        if (gavePeterFood)
+            foodCount--;
+        if (!starving)
+            foodCount--;
+        food.SetActive(showingItems && (foodCount > 0));
+        foodText.text = $"{foodCount} x";
+        spikeball.SetActive(showingItems && (bool) GameManagerScript.instance.flags["hasSpikeballNet"]);
+        milk.SetActive(showingItems && (bool) GameManagerScript.instance.flags["hasMilk"]);
+        towel.SetActive(showingItems && (bool) GameManagerScript.instance.flags["hasTowel"]);
+    }
+
+    public void ToggleItems()
+    {
+        showingItems = !showingItems;
     }
 }
