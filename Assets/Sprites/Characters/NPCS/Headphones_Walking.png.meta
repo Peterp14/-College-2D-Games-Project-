@@ -1,31 +1,19 @@
 fileFormatVersion: 2
-guid: 961238cdec067ce4a8b9582d1ce26eb9
+guid: 4b43155244ef59142953d6aa13396b8f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6742259218891760658
-    second: sprites_transparent_0
+      213: -4535535690437063168
+    second: Headphones_Walking_0
   - first:
-      213: -4585593361589500668
-    second: sprites_transparent_1
+      213: -8875804127556145403
+    second: Headphones_Walking_1
   - first:
-      213: -6814763398281645788
-    second: sprites_transparent_2
+      213: 4954896027901973135
+    second: Headphones_Walking_2
   - first:
-      213: -4266830785745346969
-    second: sprites_transparent_3
-  - first:
-      213: -790948081094716041
-    second: sprites_transparent_4
-  - first:
-      213: -7588921361453784918
-    second: sprites_transparent_5
-  - first:
-      213: 1102314171453696676
-    second: sprites_transparent_6
-  - first:
-      213: 7784777461793885057
-    second: sprites_transparent_7
+      213: 5459946793803210059
+    second: Headphones_Walking_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -93,10 +81,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -121,13 +109,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: sprites_transparent_0
+      name: Headphones_Walking_0
       rect:
         serializedVersion: 2
-        x: 101
-        y: 591
-        width: 243
-        height: 405
+        x: 23
+        y: 391
+        width: 78
+        height: 114
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -136,20 +124,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 21465ad9901519d50800000000000000
-      internalID: 6742259218891760658
+      spriteID: 00e8461e15a8e01c0800000000000000
+      internalID: -4535535690437063168
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprites_transparent_1
+      name: Headphones_Walking_1
       rect:
         serializedVersion: 2
-        x: 391
-        y: 591
-        width: 297
-        height: 407
+        x: 23
+        y: 263
+        width: 78
+        height: 114
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -158,20 +146,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 40581161223bc50c0800000000000000
-      internalID: -4585593361589500668
+      spriteID: 50fe1190c2fc2d480800000000000000
+      internalID: -8875804127556145403
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprites_transparent_2
+      name: Headphones_Walking_2
       rect:
         serializedVersion: 2
-        x: 755
-        y: 593
-        width: 263
-        height: 407
+        x: 23
+        y: 135
+        width: 78
+        height: 114
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -180,20 +168,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 421b611abc81d61a0800000000000000
-      internalID: -6814763398281645788
+      spriteID: f82571a6fa353c440800000000000000
+      internalID: 4954896027901973135
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sprites_transparent_3
+      name: Headphones_Walking_3
       rect:
         serializedVersion: 2
-        x: 1087
-        y: 593
-        width: 269
-        height: 400
+        x: 23
+        y: 7
+        width: 78
+        height: 114
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -202,96 +190,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 76e92fac10c29c4c0800000000000000
-      internalID: -4266830785745346969
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprites_transparent_4
-      rect:
-        serializedVersion: 2
-        x: 83
-        y: 94
-        width: 279
-        height: 431
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 775929e29ecf505f0800000000000000
-      internalID: -790948081094716041
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprites_transparent_5
-      rect:
-        serializedVersion: 2
-        x: 423
-        y: 95
-        width: 263
-        height: 418
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: aa06c26ca3cbea690800000000000000
-      internalID: -7588921361453784918
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprites_transparent_6
-      rect:
-        serializedVersion: 2
-        x: 748
-        y: 93
-        width: 267
-        height: 396
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4aa606c06e43c4f00800000000000000
-      internalID: 1102314171453696676
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sprites_transparent_7
-      rect:
-        serializedVersion: 2
-        x: 1091
-        y: 95
-        width: 275
-        height: 416
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 18b01b12bd5190c60800000000000000
-      internalID: 7784777461793885057
+      spriteID: b4d5c215ea0a5cb40800000000000000
+      internalID: 5459946793803210059
       vertices: []
       indices: 
       edges: []
@@ -310,14 +210,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      sprites_transparent_0: 6742259218891760658
-      sprites_transparent_1: -4585593361589500668
-      sprites_transparent_2: -6814763398281645788
-      sprites_transparent_3: -4266830785745346969
-      sprites_transparent_4: -790948081094716041
-      sprites_transparent_5: -7588921361453784918
-      sprites_transparent_6: 1102314171453696676
-      sprites_transparent_7: 7784777461793885057
+      Headphones_Walking_0: -4535535690437063168
+      Headphones_Walking_1: -8875804127556145403
+      Headphones_Walking_2: 4954896027901973135
+      Headphones_Walking_3: 5459946793803210059
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
