@@ -74,12 +74,18 @@ public class QuadCutsceneScript : MonoBehaviour
     public Transform creekSamPosition, creekPeterPosition, creekLukePosition;
     public Transform creekWaterPosition;
     public Camera creekCamera;
-    public float fadeDuration = .7f;
-    public float carrySpeed = 4f;
-    public float carryAngle = 90f;
-    public float swingDistance = .35f;
-    public int carrySortingBoost = 20;
+    private float fadeDuration = .7f;
+    private float carrySpeed = 4f;
+    private float carryAngle = 90f;
+    private float swingDistance = .35f;
+    private int carrySortingBoost = 20;
     public float creekCharacterScale = 1.3f;
+
+    public GameObject splashPrefab;
+
+    public Transform creekBlockedPosition;
+    public Transform creekBlockedCoffeeGirlPosition;
+
 
     void Start()
     {
@@ -100,6 +106,8 @@ public class QuadCutsceneScript : MonoBehaviour
             dialogueRunner.AddCommandHandler("removeSpeaker", removeSpeaker);
             dialogueRunner.AddCommandHandler("LucaToBush", LucaToBush);
             dialogueRunner.AddCommandHandler("removeSpikeballNet", removeSpikeballNet);
+            dialogueRunner.AddCommandHandler("FailedLift", FailedLift);
+            dialogueRunner.AddCommandHandler("FinishCreeking", FinishCreeking);
         }
 
         if (FindAnyObjectByType<GameManagerScript>() != null)
@@ -804,6 +812,14 @@ public class QuadCutsceneScript : MonoBehaviour
         Place(spikeballNet, afternoonSpikeballPosition, manager.GetBool("hasSpikeballNet"));
         spikeball.transform.position = afternoonSpikeballPosition.position + Vector3.right * .5f;
         spikeball.SetActive(manager.GetBool("hasSpikeball"));
+
+        if (manager.GetBool("lucaOfficeHours") &&
+    (manager.GetBool("samCreeking") ||
+     manager.GetBool("peterCreeking") ||
+     manager.GetBool("lukeCreeking")))
+        {
+            StartCoroutine(OfficeHoursEncounter());
+        }
     }
 
     private IEnumerator MoveActor(GameObject actor, Vector3 destination)
@@ -858,67 +874,169 @@ public class QuadCutsceneScript : MonoBehaviour
         foreach (GameObject actor in group)
             if (actor.activeInHierarchy) LockActor(actor);
 
+
+        // Determine who is being creeked
+        GameObject victim = outcome == 0 ? luca : player.gameObject;
+
+        GameObject[] carriers =
+        {
+            outcome == 0 ? player.gameObject : coffeeGirl,sam,peter,luke};
+
+        Transform[] markers = {creekPlayerPosition, creekSamPosition, creekPeterPosition,  creekLukePosition};
+
+        Vector3 center = victim.transform.position;
+        Vector3[] offsets = new Vector3[4];
+
+        int gathering = 0;
+
+        // Gather around the victim
+        for (int i = 0; i < carriers.Length; i++)
+        {
+            if (!carriers[i].activeInHierarchy)
+                continue;
+
+            offsets[i] = markers[i].position -
+                creekLucaPosition.position;
+
+            offsets[i].z = 0;
+
+            gathering++;
+
+            StartCoroutine(WalkToExit(
+                carriers[i],
+                center + offsets[i],
+                () => gathering--));
+        }
+
+        yield return new WaitUntil(() => gathering == 0);
+
+        // Lift the victim
+        SetMoving(victim, false);
+        yield return RotateActor(victim, carryAngle);
+        RaiseSprite(victim);
+
+        Vector3 destination = creekEntrancePosition.position;
+        destination.z = center.z;
+
+        int following = 0;
+
+        // Coffee Girl follows when Luca is being carried
         if (outcome == 0)
         {
-            GameObject[] carriers = { player.gameObject, sam, peter, luke };
-            Transform[] markers = { creekPlayerPosition, creekSamPosition, creekPeterPosition, creekLukePosition };
-            Vector3 center = luca.transform.position;
-            Vector3[] offsets = new Vector3[4];
-            int gathering = 0;
+            Vector3 coffeeOffset =
+                creekCoffeeGirlPosition.position -
+                creekLucaPosition.position;
+
+            coffeeOffset.z = 0;
+
+            following++;
+
+            StartCoroutine(WalkToExit(
+                coffeeGirl,
+                destination + coffeeOffset,
+                () => following--));
+        }
+
+        // Start walking animations
+        foreach (GameObject carrier in carriers)
+        {
+            if (carrier.activeInHierarchy)
+                SetMoving(carrier, true);
+        }
+
+        // Carry the victim toward the creek
+        while (Vector3.Distance(center, destination) > .02f)
+        {
+            center = Vector3.MoveTowards(
+                center,
+                destination,
+                Mathf.Max(.1f, carrySpeed) * Time.deltaTime);
+
+            SetXY(victim, center);
+
             for (int i = 0; i < carriers.Length; i++)
             {
-                offsets[i] = markers[i].position - creekLucaPosition.position;
-                offsets[i].z = 0;
-                gathering++;
-                StartCoroutine(WalkToExit(carriers[i], center + offsets[i], () => gathering--));
+                if (carriers[i].activeInHierarchy)
+                    SetXY(carriers[i], center + offsets[i]);
             }
-            yield return new WaitUntil(() => gathering == 0);
-            SetMoving(luca, false);
-            yield return RotateActor(luca, carryAngle);
-            RaiseSprite(luca);
-            Vector3 destination = creekEntrancePosition.position;
-            destination.z = center.z;
-            Vector3 coffeeOffset = creekCoffeeGirlPosition.position - creekLucaPosition.position;
-            coffeeOffset.z = 0;
-            int following = 1;
-            StartCoroutine(WalkToExit(coffeeGirl, destination + coffeeOffset, () => following--));
-            foreach (GameObject carrier in carriers) SetMoving(carrier, true);
-            while (Vector3.Distance(center, destination) > .02f)
-            {
-                center = Vector3.MoveTowards(center, destination, Mathf.Max(.1f, carrySpeed) * Time.deltaTime);
-                SetXY(luca, center);
-                for (int i = 0; i < carriers.Length; i++) SetXY(carriers[i], center + offsets[i]);
-                yield return null;
-            }
-            foreach (GameObject carrier in carriers) SetMoving(carrier, false);
-            yield return new WaitUntil(() => following == 0);
+
+            yield return null;
         }
-        else
+
+        foreach (GameObject carrier in carriers)
         {
-            int moving = 0;
-            for (int i = 0; i < group.Length; i++)
-            {
-                if (!group[i].activeInHierarchy) continue;
-                moving++;
-                StartCoroutine(WalkToExit(group[i], creekEntrancePosition.position + Vector3.right * ((i - 2) * .45f), () => moving--));
-            }
-            yield return new WaitUntil(() => moving == 0);
+            if (carrier.activeInHierarchy)
+                SetMoving(carrier, false);
         }
-        if (!manager.GetBool("skipperDead")) yield break;
+
+        yield return new WaitUntil(() => following == 0);
+
+        yield return Fade(1);
+
         yield return Fade(1);
         creekArea.SetActive(true);
+
+        // Scale characters
         player.transform.localScale *= creekCharacterScale;
         luca.transform.localScale *= creekCharacterScale;
-        coffeeGirl.transform.localScale *= creekCharacterScale;
+        coffeeGirl.transform.localScale *= creekCharacterScale * 1.1f;
         sam.transform.localScale *= creekCharacterScale;
         peter.transform.localScale *= creekCharacterScale;
         luke.transform.localScale *= creekCharacterScale;
+
+        // Position characters
         Place(player.gameObject, creekPlayerPosition, true);
         Place(luca, creekLucaPosition, outcome == 0);
         Place(coffeeGirl, creekCoffeeGirlPosition, outcome != 2);
         Place(sam, creekSamPosition, manager.GetBool("samCreeking"));
         Place(peter, creekPeterPosition, manager.GetBool("peterCreeking"));
         Place(luke, creekLukePosition, manager.GetBool("lukeCreeking"));
+
+        // Set facing directions
+        coffeeGirl.GetComponent<SpriteRenderer>().flipX = false;
+        luca.GetComponent<SpriteRenderer>().flipX = true;
+
+
+        if (outcome != 0)
+        {
+            Place(player.gameObject, creekLucaPosition, true);
+
+            if (coffeeGirl.activeInHierarchy)
+            {
+                Place(coffeeGirl, creekPlayerPosition, true);
+            }
+        }
+
+        victim.transform.rotation = Quaternion.Euler(0, 0, carryAngle);
+
+        // If Willie is blocking the bridge, shift everyone left
+        if (!manager.GetBool("skipperDead") && outcome != 1)
+        {
+            Vector3 offset = creekBlockedPosition.position - creekLucaPosition.position;
+
+            offset.z = 0;
+
+            GameObject[] blockedGroup ={ player.gameObject, luca, coffeeGirl, sam, peter,  luke
+        };
+
+            foreach (GameObject actor in blockedGroup)
+            {
+                if (actor.activeInHierarchy)
+                    actor.transform.position += offset;
+            }
+
+            if (coffeeGirl.activeInHierarchy)
+            {
+                coffeeGirl.transform.position =
+                    creekBlockedCoffeeGirlPosition.position;
+            }
+        }
+
+        if (outcome == 1)
+        {
+            willie.SetActive(false);
+        }
+
         // Disable Quad follow/clamping and use a dedicated creek camera.
         cameraScript.enabled = false;
         Camera quadCamera = cameraScript.GetComponent<Camera>();
@@ -976,36 +1094,186 @@ public class QuadCutsceneScript : MonoBehaviour
         actor.transform.rotation = end;
     }
 
+
     private IEnumerator Toss(GameObject actor)
     {
         LockActor(actor);
         SetMoving(actor, false);
-        if (actor != luca) RaiseSprite(actor);
+
+        if (actor != luca)
+            RaiseSprite(actor);
+
         yield return RotateActor(actor, carryAngle);
+
         Vector3 start = actor.transform.position;
         Vector3 end = creekWaterPosition.position;
         end.z = start.z;
+
         Vector3 direction = (end - start).normalized;
         float elapsed = 0;
+
+        // Swing back and forth twice
         while (elapsed < 1.2f)
         {
             elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / 1.2f);
-            actor.transform.position = start + direction * Mathf.Sin(t * Mathf.PI * 4f) * swingDistance;
+
+            actor.transform.position = start + direction *
+                Mathf.Sin(t * Mathf.PI * 4f) * swingDistance;
+
             yield return null;
         }
+
+        // Render in front of the fence
+        SpriteRenderer sr = actor.GetComponent<SpriteRenderer>();
+        sr.sortingLayerName = "Forground";
+
+        // Throw while remaining sideways
         elapsed = 0;
+
         while (elapsed < .65f)
         {
             elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / .65f);
-            actor.transform.position = Vector3.Lerp(start, end, t) + Vector3.up * Mathf.Sin(t * Mathf.PI) * 1.2f;
-            actor.transform.rotation = Quaternion.Euler(0, 0, Mathf.Lerp(carryAngle, 0, t));
+
+            actor.transform.position =
+                Vector3.Lerp(start, end, t) +
+                Vector3.up * Mathf.Sin(t * Mathf.PI) * 1.2f;
+
             yield return null;
         }
+
         actor.transform.position = end;
-        actor.transform.rotation = Quaternion.identity;
+
+        // Create splash upon hitting the water
+        if (splashPrefab != null)
+        {
+            GameObject splash = Instantiate(
+                splashPrefab, end, Quaternion.identity);
+
+            Destroy(splash, 3f);
+        }
+
+        // Remain sideways in the water
+        yield return new WaitForSeconds(1f);
+
+        // Only Luca and Coffee Girl stand back up
+        if (actor != player.gameObject)
+        {
+            yield return RotateActor(actor, 0f);
+        }
     }
+
+    public IEnumerator FailedLift()
+    {
+        player.inCutscene = true;
+
+        GameObject[] carriers =
+        {
+        player.gameObject, sam, peter, luke
+    };
+
+        Transform[] markers =
+        {
+        creekPlayerPosition,
+        creekSamPosition,
+        creekPeterPosition,
+        creekLukePosition
+    };
+
+        Vector3 center = luca.transform.position;
+        int gathering = 0;
+
+        LockActor(luca);
+
+        // Everyone available runs over to Luca
+        for (int i = 0; i < carriers.Length; i++)
+        {
+            if (!carriers[i].activeInHierarchy)
+                continue;
+
+            LockActor(carriers[i]);
+
+            Vector3 offset = markers[i].position -
+                creekLucaPosition.position;
+
+            offset.z = 0;
+
+            gathering++;
+
+            StartCoroutine(WalkToExit(
+                carriers[i],
+                center + offset,
+                () => gathering--));
+        }
+
+        yield return new WaitUntil(() => gathering == 0);
+
+        // Attempt to lift Luca
+        SetMoving(luca, false);
+
+        yield return RotateActor(luca, carryAngle * .4f);
+        yield return new WaitForSeconds(.2f);
+        yield return RotateActor(luca, 0f);
+
+        yield return new WaitForSeconds(.3f);
+    }
+
+
+    private IEnumerator OfficeHoursEncounter()
+    {
+        player.inCutscene = true;
+        LockActor(player.gameObject);
+        SetMoving(player.gameObject, false);
+
+        GameObject[] helpers = { sam, peter, luke };
+
+        Vector3[] offsets =
+        {
+            new Vector3(-1.2f, -.5f, 0),
+            new Vector3(0, -1.2f, 0),
+            new Vector3(1.2f, -.5f, 0)
+        };
+
+        Vector3 center = player.transform.position;
+        int gathering = 0;
+
+        // Give the player a moment to enter the Quad
+        yield return new WaitForSeconds(.5f);
+
+        for (int i = 0; i < helpers.Length; i++)
+        {
+            if (!helpers[i].activeInHierarchy)
+                continue;
+
+            LockActor(helpers[i]);
+
+            gathering++;
+
+            StartCoroutine(WalkToExit(
+                helpers[i],
+                center + offsets[i],
+                () => gathering--));
+        }
+
+        yield return new WaitUntil(() => gathering == 0);
+
+        dialogueRunner.StartDialogue("LucaMissing");
+    }
+
+
+    public IEnumerator FinishCreeking()
+    {
+        player.inCutscene = true;
+
+        yield return new WaitForSeconds(1f);
+        yield return Fade(1);
+
+        manager.NextPeriod();
+        manager.ChangeScene("HallAfternoon");
+    }
+
+
     public IEnumerator ThrowLuca() { yield return Toss(luca); }
     public IEnumerator ThrowCoffeeGirl() { yield return Toss(coffeeGirl); }
     public IEnumerator ThrowPlayer() { yield return Toss(player.gameObject); }
