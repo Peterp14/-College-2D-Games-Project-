@@ -45,6 +45,13 @@ Luke: No worries! I'll see you around.
 
 title: LukeClass
 ---
+<<declare $LukeGet = false>>
+
+<<if $LukeGet>>
+    Luke: I'll be ready to help confront Willie!
+    <<stop>>
+<<endif>>
+
 <<if getBool("lukePath")>>
     <<jump LukePathClass>>
 <<endif>>
@@ -52,6 +59,10 @@ title: LukeClass
 <<if getBool("friendedLuke")>>
     Luke: What's up man! Good to see someone with some common sense around here!
     <<stop>>
+<<endif>>
+
+<<if getBool("gatheringPeople")>>
+    <<jump LukeGather>>
 <<endif>>
 
 Luke: Hey man, quick question. Very important for our friendship...
@@ -83,6 +94,24 @@ Luke: I LOVE that you agree. If you catch anyone who disagrees, LET. ME. KNOW...
 <<stop>>
 ===
 
+title: LukeGather
+---
+
+<<declare $LukeGot = false>>
+
+Luke: Hey man, quick question. Very important for our friendship...
+Luke: What's your opinion on-
+-> \[ACTION\] Who cares, anyway, Peter and I are confronting Willie.
+    <<useAction>>
+    Luke: Woah! That's actually wild. I was too busy solving Christmas-themed coding problems to notice Stephen was gone!
+    Luke: It does look like Willie has something to do with this. I'll be at the quad during the chapel hour, don't you worry!
+    <<setBool "LukeGot" true>>
+    <<set $LukeGet = true>>
+    <<stop>>
+-> I LOVE WINDOWS!
+    <<jump LukeHatesWindows>>
+
+===
 
 title: LukeLunch
 ---

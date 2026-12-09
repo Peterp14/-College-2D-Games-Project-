@@ -50,13 +50,13 @@ public class GameManagerScript : MonoBehaviour
     {
         { "hasChapelPass", true }, //should be false
         { "PersonalSpeaker", false },
-        { "hasPhoto", false },
+        { "hasPhoto", true }, //f
         { "hasPaper", 0 },
         { "teacherDistracted", false },
         { "teacherDistractedAt", -1 },
         { "teacherSeesPlayer", true },
         { "scheduledMeeting", false }, //should be false
-        { "friendedLuke", true }, //should be false 
+        { "friendedLuke", false }, //should be false 
         { "guyhasLunch", false },
         { "starving", true },
         { "peterCredit", false }, //should be false 
@@ -96,6 +96,11 @@ public class GameManagerScript : MonoBehaviour
         { "hasTowel", false }, //f
         { "lucaKnowsCreeking", false }, //f
         { "creekingComplete", false },
+
+        { "gatheringPeople", false}, //f
+        { "SamGot", false}, //f
+        { "LucaGot", false }, //f
+        { "LukeGot", false } //f
     };
 
 
