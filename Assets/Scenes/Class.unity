@@ -790,7 +790,7 @@ SpriteMask:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 02d99532f2d6ad749902e2306fd9ff5f, type: 3}
+  m_Sprite: {fileID: 7482667652216324306, guid: ab19aa914c1aaf54f89b95c70766a446, type: 3}
   m_MaskAlphaCutoff: 0.2
   m_FrontSortingLayerID: 0
   m_BackSortingLayerID: 0
@@ -891,7 +891,7 @@ SpriteMask:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 02d99532f2d6ad749902e2306fd9ff5f, type: 3}
+  m_Sprite: {fileID: 7482667652216324306, guid: ab19aa914c1aaf54f89b95c70766a446, type: 3}
   m_MaskAlphaCutoff: 0.2
   m_FrontSortingLayerID: 0
   m_BackSortingLayerID: 0
@@ -1917,7 +1917,7 @@ SpriteMask:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 02d99532f2d6ad749902e2306fd9ff5f, type: 3}
+  m_Sprite: {fileID: 7482667652216324306, guid: ab19aa914c1aaf54f89b95c70766a446, type: 3}
   m_MaskAlphaCutoff: 0.2
   m_FrontSortingLayerID: 0
   m_BackSortingLayerID: 0
@@ -2285,7 +2285,7 @@ SpriteMask:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 02d99532f2d6ad749902e2306fd9ff5f, type: 3}
+  m_Sprite: {fileID: 7482667652216324306, guid: ab19aa914c1aaf54f89b95c70766a446, type: 3}
   m_MaskAlphaCutoff: 0.2
   m_FrontSortingLayerID: 0
   m_BackSortingLayerID: 0
@@ -2376,7 +2376,7 @@ SpriteMask:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 02d99532f2d6ad749902e2306fd9ff5f, type: 3}
+  m_Sprite: {fileID: 7482667652216324306, guid: ab19aa914c1aaf54f89b95c70766a446, type: 3}
   m_MaskAlphaCutoff: 0.2
   m_FrontSortingLayerID: 0
   m_BackSortingLayerID: 0
@@ -2960,7 +2960,7 @@ SpriteMask:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 02d99532f2d6ad749902e2306fd9ff5f, type: 3}
+  m_Sprite: {fileID: 7482667652216324306, guid: ab19aa914c1aaf54f89b95c70766a446, type: 3}
   m_MaskAlphaCutoff: 0.2
   m_FrontSortingLayerID: 0
   m_BackSortingLayerID: 0
@@ -3142,7 +3142,7 @@ SpriteMask:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 02d99532f2d6ad749902e2306fd9ff5f, type: 3}
+  m_Sprite: {fileID: 7482667652216324306, guid: ab19aa914c1aaf54f89b95c70766a446, type: 3}
   m_MaskAlphaCutoff: 0.2
   m_FrontSortingLayerID: 0
   m_BackSortingLayerID: 0
@@ -3269,7 +3269,7 @@ SpriteMask:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 02d99532f2d6ad749902e2306fd9ff5f, type: 3}
+  m_Sprite: {fileID: 7482667652216324306, guid: ab19aa914c1aaf54f89b95c70766a446, type: 3}
   m_MaskAlphaCutoff: 0.2
   m_FrontSortingLayerID: 0
   m_BackSortingLayerID: 0
@@ -3432,7 +3432,7 @@ SpriteMask:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 02d99532f2d6ad749902e2306fd9ff5f, type: 3}
+  m_Sprite: {fileID: 7482667652216324306, guid: ab19aa914c1aaf54f89b95c70766a446, type: 3}
   m_MaskAlphaCutoff: 0.2
   m_FrontSortingLayerID: 0
   m_BackSortingLayerID: 0
@@ -3533,7 +3533,7 @@ SpriteMask:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 02d99532f2d6ad749902e2306fd9ff5f, type: 3}
+  m_Sprite: {fileID: 7482667652216324306, guid: ab19aa914c1aaf54f89b95c70766a446, type: 3}
   m_MaskAlphaCutoff: 0.2
   m_FrontSortingLayerID: 0
   m_BackSortingLayerID: 0
@@ -3649,7 +3649,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!61 &1343314086
 BoxCollider2D:
@@ -3808,7 +3808,7 @@ SpriteMask:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 02d99532f2d6ad749902e2306fd9ff5f, type: 3}
+  m_Sprite: {fileID: 7482667652216324306, guid: ab19aa914c1aaf54f89b95c70766a446, type: 3}
   m_MaskAlphaCutoff: 0.2
   m_FrontSortingLayerID: 0
   m_BackSortingLayerID: 0
@@ -3899,7 +3899,7 @@ SpriteMask:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 02d99532f2d6ad749902e2306fd9ff5f, type: 3}
+  m_Sprite: {fileID: 7482667652216324306, guid: ab19aa914c1aaf54f89b95c70766a446, type: 3}
   m_MaskAlphaCutoff: 0.2
   m_FrontSortingLayerID: 0
   m_BackSortingLayerID: 0
@@ -4087,7 +4087,7 @@ SpriteMask:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 02d99532f2d6ad749902e2306fd9ff5f, type: 3}
+  m_Sprite: {fileID: 7482667652216324306, guid: ab19aa914c1aaf54f89b95c70766a446, type: 3}
   m_MaskAlphaCutoff: 0.2
   m_FrontSortingLayerID: 0
   m_BackSortingLayerID: 0
@@ -4506,7 +4506,7 @@ SpriteMask:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 02d99532f2d6ad749902e2306fd9ff5f, type: 3}
+  m_Sprite: {fileID: 7482667652216324306, guid: ab19aa914c1aaf54f89b95c70766a446, type: 3}
   m_MaskAlphaCutoff: 0.2
   m_FrontSortingLayerID: 0
   m_BackSortingLayerID: 0
@@ -5135,7 +5135,7 @@ SpriteMask:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 02d99532f2d6ad749902e2306fd9ff5f, type: 3}
+  m_Sprite: {fileID: 7482667652216324306, guid: ab19aa914c1aaf54f89b95c70766a446, type: 3}
   m_MaskAlphaCutoff: 0.2
   m_FrontSortingLayerID: 0
   m_BackSortingLayerID: 0
@@ -5276,7 +5276,7 @@ SpriteMask:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 02d99532f2d6ad749902e2306fd9ff5f, type: 3}
+  m_Sprite: {fileID: 7482667652216324306, guid: ab19aa914c1aaf54f89b95c70766a446, type: 3}
   m_MaskAlphaCutoff: 0.2
   m_FrontSortingLayerID: 0
   m_BackSortingLayerID: 0
@@ -5363,7 +5363,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!61 &1823325007
 BoxCollider2D:
@@ -5520,7 +5520,7 @@ SpriteMask:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 02d99532f2d6ad749902e2306fd9ff5f, type: 3}
+  m_Sprite: {fileID: 7482667652216324306, guid: ab19aa914c1aaf54f89b95c70766a446, type: 3}
   m_MaskAlphaCutoff: 0.2
   m_FrontSortingLayerID: 0
   m_BackSortingLayerID: 0
