@@ -1,4 +1,63 @@
-﻿title: EndOfFinal
+﻿title: StolenCredits
 ---
-This is an example of a Yarn Spinner script. Write your dialogue here!
+It's a bunch of stolen chapel credits... There must be hundreds of them here.
+What could Willie possibly need all these for?
+<<stop>>
+===
+
+title: StephenID
+---
+There's a student ID sitting on the desk.
+
+<<PeterApproachesID>>
+
+Peter: What'd you find?
+
+-> Just a student ID.
+    Peter: Let me see that.
+-> Nothing that explains what's going on down here.
+    Peter: Hold on. Can I see that ID?
+
+Peter: Wait... this is Stephen's... I knew something wasn't right about him disappearing.
+
+-> Do you think Willie brought him down here?
+    Peter: Looks like it, but he was always on top of his chapel credits.
+-> Do you think he's still down here?
+    Peter: I hope so.
+-> We should get out of here.
+    Peter: Not without finding Stephen.
+
+Peter: We've come too far to turn back now.
+
+<<WillieEmerges>>
+
+Willie: Grrrrrrrrrrrrrrrrrrrrrrrrr...
+
+Peter: Where's Stephen?!
+
+-> What did you do to him?!
+    Willie: ...
+-> We know what you've been doing.
+    Willie: ....
+
+Peter: We're not leaving without Stephen!
+
+Willie: ...
+
+-> Bring it on.
+
+<<StartBattle>>
+<<stop>>
+===
+
+title: PeterCave
+---
+Peter: There must be something important here... 
+<<stop>>
+===
+
+title: LucaCave
+---
+Luca: Man, this place is giving me the creeps.
+<<stop>>
 ===

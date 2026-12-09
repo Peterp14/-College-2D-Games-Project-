@@ -102,8 +102,10 @@ public class GameManagerScript : MonoBehaviour
         { "LucaGot", false }, //f
         { "LukeGot", false }, //f
         { "bossDefeated", false } //f
+
     };
 
+    public bool restartAtFinalDen = false;
     public string bossScene = "BossFight";
     public bool inBossFight = false;
 
@@ -178,13 +180,13 @@ public class GameManagerScript : MonoBehaviour
     //Grab neccisary elements on a scene load, gives yarn spinner methods and vars to use
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        inBossFight = scene.name == bossScene;
+        //inBossFight = scene.name == bossScene;
 
         if (inBossFight)
         {
             player = null;
             dialogueRunner = null;
-
+            aSource.Stop();
             classCutscenes = null;
             quadCutscenes = null;
             hallCutscenes = null;
@@ -501,8 +503,11 @@ public class GameManagerScript : MonoBehaviour
         SetFlag("bossDefeated", true);
 
         Time.timeScale = 1f;
+        paused = false;
 
-        Debug.Log("Boss fight completed!");
+        restartAtFinalDen = true;
+
+        ChangeScene(previousScene);
     }
 
 
@@ -646,6 +651,8 @@ public class GameManagerScript : MonoBehaviour
     {
         StopAllCoroutines();
         eventRunning = false;
+
+        restartAtFinalDen = inBossFight;
 
         //checkpoint must exist
         if (checkpoint == null)

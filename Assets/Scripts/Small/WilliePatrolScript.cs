@@ -138,8 +138,7 @@ public class WilliePatrolScript : MonoBehaviour
     {
         for (int angle = -30; angle <= 30; angle += 5)
         {
-            Vector2 direction = Quaternion.Euler(0, 0, angle)
-                                * facingDirection;
+            Vector2 direction = Quaternion.Euler(0, 0, angle) * facingDirection;
 
             RaycastHit2D hit = Physics2D.Raycast( transform.position,  direction,visionDistance, visionLayers);
 
@@ -160,22 +159,16 @@ public class WilliePatrolScript : MonoBehaviour
 
     void ChasePlayer()
     {
-        Vector2 direction =
-            (player.position - transform.position).normalized;
+        Vector2 direction = (player.position - transform.position).normalized;
 
-        RaycastHit2D hit = Physics2D.Raycast(
-            transform.position,
-            direction,
-            visionDistance,
-            visionLayers);
+        RaycastHit2D hit = Physics2D.Raycast(transform.position,direction,visionDistance,visionLayers);
 
         if (hit.collider != null && hit.collider.CompareTag("Player"))
         {
             loseSightTimer = 0f;
             lastSeenPosition = player.position;
 
-            if (Vector2.Distance(transform.position, player.position)
-                <= catchDistance)
+            if (Vector2.Distance(transform.position, player.position) <= catchDistance)
             {
                 CaughtPlayer();
                 return;
@@ -204,10 +197,7 @@ public class WilliePatrolScript : MonoBehaviour
 
         animator.SetBool("Moving", true);
 
-        transform.position = Vector3.MoveTowards(
-            transform.position,
-            target,
-            chaseSpeed * Time.deltaTime);
+        transform.position = Vector3.MoveTowards(transform.position,target,chaseSpeed * Time.deltaTime);
     }
     void CaughtPlayer()
     {

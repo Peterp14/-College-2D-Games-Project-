@@ -30,11 +30,34 @@ public class CaveCutsceneScript : MonoBehaviour
     private int currentRoom = 0;
     private bool transitioning = false;
 
+    public GameObject peter;
+    public GameObject luke;
+    public GameObject luca;
+    public GameObject sam;
+    public GameObject willie;
+
+    public Transform peterDeskPosition;
+    public Transform willieEncounterPosition;
+
+    public float cutsceneMoveSpeed = 3f;
+
     void Start()
     {
         dialogueRunner.AddCommandHandler("NextCaveRoom", NextRoom);
+        dialogueRunner.AddCommandHandler("PeterApproachesID", PeterApproachesID);
+        dialogueRunner.AddCommandHandler("WillieEmerges", WillieEmerges);
 
         fadeOverlay.alpha = 0;
+
+        if (GameManagerScript.instance.restartAtFinalDen)
+        {
+            currentRoom = 3;
+
+            player.transform.position = spawnPoints[currentRoom].position;
+            player.transform.localScale = new Vector3(2f, 2f, 1f);
+
+            GameManagerScript.instance.restartAtFinalDen = false;
+        }
 
         for (int i = 0; i < rooms.Length; i++)
         {
@@ -57,7 +80,7 @@ public class CaveCutsceneScript : MonoBehaviour
 
         player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
 
-        player.GetComponent<Animator>().SetBool("isMoving", false);
+        player.GetComponent<Animator>().SetBool("Moving", false);
 
         WilliePatrolScript willie = rooms[currentRoom].GetComponentInChildren<WilliePatrolScript>();
 
@@ -71,6 +94,11 @@ public class CaveCutsceneScript : MonoBehaviour
         currentRoom++;
 
         player.transform.position = spawnPoints[currentRoom].position;
+
+        if (currentRoom == 3)
+        {
+            player.transform.localScale = new Vector3(2f, 2f, 1f);
+        }
 
         UpdateCameraBounds();
 
@@ -109,12 +137,75 @@ public class CaveCutsceneScript : MonoBehaviour
         {
             elapsed += Time.deltaTime;
 
-            fadeOverlay.alpha = Mathf.Lerp(
-                start, target, elapsed / fadeDuration);
+            fadeOverlay.alpha = Mathf.Lerp(start, target, elapsed / fadeDuration);
 
             yield return null;
         }
 
         fadeOverlay.alpha = target;
+    }
+
+    IEnumerator MoveNPC(GameObject npc, Transform destination)
+    {
+        Animator animator = npc.GetComponent<Animator>();
+        SpriteRenderer sr = npc.GetComponent<SpriteRenderer>();
+
+        Vector3 target = destination.position;
+        target.z = npc.transform.position.z;
+
+        animator.SetBool("Moving", true);
+
+        while (Vector2.Distance(npc.transform.position, target) > .05f)
+        {
+            Vector3 direction = target - npc.transform.position;
+
+            if (Mathf.Abs(direction.x) > .05f)
+                sr.flipX = direction.x < 0;
+
+            npc.transform.position = Vector3.MoveTowards(npc.transform.position, target, cutsceneMoveSpeed * Time.deltaTime);
+
+            yield return null;
+        }
+
+        npc.transform.position = target;
+        animator.SetBool("Moving", false);
+    }
+
+    public IEnumerator PeterApproachesID()
+    {
+        player.inCutscene = true;
+
+        player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+        player.GetComponent<Animator>().SetBool("Moving", false);
+
+        yield return MoveNPC(peter, peterDeskPosition);
+
+        peter.GetComponent<SpriteRenderer>().flipX = true;
+
+        yield return new WaitForSeconds(.3f);
+    }
+
+    public IEnumerator WillieEmerges()
+    {
+        player.inCutscene = true;
+
+        player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+        player.GetComponent<Animator>().SetBool("isMoving", false);
+
+        GameManagerScript.instance.GetComponent<AudioSource>().Stop();
+
+        willie.SetActive(true);
+
+        yield return new WaitForSeconds(.5f);
+
+        yield return MoveNPC(willie, willieEncounterPosition);
+
+        SpriteRenderer sr = sam.GetComponent<SpriteRenderer>();
+        sr.flipX = false;
+
+        // Willie faces the player
+        //FaceTowards(willie, player.gameObject);
+
+        yield return new WaitForSeconds(.5f);
     }
 }
