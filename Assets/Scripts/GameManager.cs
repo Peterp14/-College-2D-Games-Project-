@@ -100,9 +100,12 @@ public class GameManagerScript : MonoBehaviour
         { "gatheringPeople", false}, //f
         { "SamGot", false}, //f
         { "LucaGot", false }, //f
-        { "LukeGot", false } //f
+        { "LukeGot", false }, //f
+        { "bossDefeated", false } //f
     };
 
+    public string bossScene = "BossFight";
+    public bool inBossFight = false;
 
     private void Start()
     {
@@ -175,6 +178,26 @@ public class GameManagerScript : MonoBehaviour
     //Grab neccisary elements on a scene load, gives yarn spinner methods and vars to use
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        inBossFight = scene.name == bossScene;
+
+        if (inBossFight)
+        {
+            player = null;
+            dialogueRunner = null;
+
+            classCutscenes = null;
+            quadCutscenes = null;
+            hallCutscenes = null;
+            lunchCutscenes = null;
+            hallEndOfDayCutscenes = null;
+
+            return;
+        }
+
+        if (aSource != null && !aSource.isPlaying)
+        {
+            aSource.Play();
+        }
 
         if (FindFirstObjectByType<DialogueRunner>() != null)
         {
@@ -241,11 +264,23 @@ public class GameManagerScript : MonoBehaviour
 
     }
 
+
     public void ChangeScene(string sceneName)
     {
         previousScene = SceneManager.GetActiveScene().name;
+
+        if (sceneName == bossScene)
+        {
+            // Stop pending campus events
+            StopAllCoroutines();
+            eventRunning = false;
+
+            inBossFight = true;
+        }
+
         SceneManager.LoadScene(sceneName);
     }
+
 
     public void NextPeriod()
     {
@@ -287,6 +322,9 @@ public class GameManagerScript : MonoBehaviour
     //conditions throughout the game that cause events to happen. Method is called at beginning of a scene or after an action was used
     private void EventChecks()
     {
+        if (inBossFight)
+            return;
+
         if (currentPeriod == TimePeriod.Morning && actionsRemaining == 4)
         {
             StartCoroutine(WaitForEvent(hallCutscenes.SamHello()));
@@ -451,6 +489,22 @@ public class GameManagerScript : MonoBehaviour
     {
         SetFlag("currentCredits", GetInt("currentCredits") + 1);
     }
+
+
+    public void BossFightLost()
+    {
+        GameOver("You couldn't defeat Willie!");
+    }
+
+    public void BossFightWon()
+    {
+        SetFlag("bossDefeated", true);
+
+        Time.timeScale = 1f;
+
+        Debug.Log("Boss fight completed!");
+    }
+
 
     public void GameOver(string deathMessage)
     {
