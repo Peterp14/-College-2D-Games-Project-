@@ -1094,7 +1094,7 @@ PrefabInstance:
       objectReference: {fileID: 1351046349}
     - target: {fileID: 328956637102792730, guid: 500e6d159d2266f45bac526b3cc05be9, type: 3}
       propertyPath: currentPeriod
-      value: 2
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 328956637102792730, guid: 500e6d159d2266f45bac526b3cc05be9, type: 3}
       propertyPath: actionsRemaining
@@ -14616,7 +14616,6 @@ MonoBehaviour:
   dialogueRunner: {fileID: 933647971}
   battleBackground: {fileID: 928966538}
   shield: {fileID: 2110351280}
-  exclamationMark: {fileID: 2105694314}
   audioSource: {fileID: 1836527651}
   encounterSound: {fileID: 8300000, guid: 03c7ec80a56395443b3451a26899d95a, type: 3}
   battleScene: BossFight
@@ -15152,11 +15151,6 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 34711568787198077, guid: 823c7557d3bba354ebc7bac7f5dfd450, type: 3}
   m_PrefabInstance: {fileID: 2075812409}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &2105694314 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2909278273021559339, guid: f9b9a2831e47cfb4ab300a0e0aeba257, type: 3}
-  m_PrefabInstance: {fileID: 879780798}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &2110351280
 GameObject:
