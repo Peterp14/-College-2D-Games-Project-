@@ -191,3 +191,14 @@ Go to the next room?
 -> No.
     <<stop>>
 ===
+
+title: EnterWillieDen
+---
+The last room of the den seems to be up ahead.
+
+-> Keep going.
+    <<NextCaveRoom>>
+    <<stop>>
+-> Stay here.
+    <<stop>>
+===

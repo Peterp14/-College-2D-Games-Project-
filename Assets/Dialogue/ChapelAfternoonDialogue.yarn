@@ -23,7 +23,7 @@ Willie: ...
     <<setBool "willieSeenEvidence" true>>
     <<useAction>>
 -> Leave.
-    <<StartBattle>>
+    <<stop>>
 <<stop>>
 ===
 

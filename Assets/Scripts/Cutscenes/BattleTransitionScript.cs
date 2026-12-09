@@ -39,16 +39,12 @@ public class BattleTransitionScript : MonoBehaviour
         transitioning = true;
         player.inCutscene = true;
 
-        player.GetComponent<Rigidbody2D>().linearVelocity =
-            Vector2.zero;
+        player.GetComponent<Rigidbody2D>().linearVelocity =Vector2.zero;
 
-        player.GetComponent<Animator>()
-            .SetBool("isMoving", false);
+        player.GetComponent<Animator>().SetBool("isMoving", false);
 
         // Stop the GameManager's audio
         GameManagerScript.instance.GetComponent<AudioSource>().Stop();
-
-        
 
         if (audioSource != null && encounterSound != null)
             audioSource.PlayOneShot(encounterSound);
@@ -61,70 +57,51 @@ public class BattleTransitionScript : MonoBehaviour
 
         Camera cam = Camera.main;
 
-        SpriteRenderer playerSR =
-            player.GetComponent<SpriteRenderer>();
+        SpriteRenderer playerSR = player.GetComponent<SpriteRenderer>();
 
-        SpriteRenderer backgroundSR =
-            battleBackground.GetComponent<SpriteRenderer>();
+        SpriteRenderer backgroundSR = battleBackground.GetComponent<SpriteRenderer>();
 
-        SpriteRenderer shieldSR =
-            shield.GetComponent<SpriteRenderer>();
+        SpriteRenderer shieldSR = shield.GetComponent<SpriteRenderer>();
 
-        // Store original player sorting settings
         int originalSortingOrder = playerSR.sortingOrder;
         int originalSortingLayer = playerSR.sortingLayerID;
 
-        // Bring player and shield above black background
         playerSR.sortingLayerID = backgroundSR.sortingLayerID;
         playerSR.sortingOrder = backgroundSR.sortingOrder + 1;
 
         shieldSR.sortingLayerID = backgroundSR.sortingLayerID;
         shieldSR.sortingOrder = backgroundSR.sortingOrder + 2;
 
-        // Center black background on camera
-        battleBackground.transform.position = new Vector3(
-            cam.transform.position.x,
-            cam.transform.position.y,
-            battleBackground.transform.position.z);
+        battleBackground.transform.position = new Vector3(cam.transform.position.x, cam.transform.position.y,battleBackground.transform.position.z);
 
-        // Place shield at center of player sprite
         shield.transform.position = new Vector3(playerSR.bounds.center.x, playerSR.bounds.center.y-.2f,shield.transform.position.z);
 
-        // Keep background black
         battleBackground.SetActive(true);
         GetComponent<Canvas>().enabled = false;
 
         // Flash between player and shield
         for (int i = 0; i < flashCount; i++)
         {
-            //playerSR.enabled = true;
             shield.SetActive(false);
 
             yield return new WaitForSeconds(flashTime);
 
-            //playerSR.enabled = false;
             shield.SetActive(true);
 
             yield return new WaitForSeconds(flashTime);
         }
 
-        // Finish with only the shield visible
         playerSR.enabled = false;
         shield.SetActive(true);
 
-        // Restore player sorting settings
         playerSR.sortingLayerID = originalSortingLayer;
         playerSR.sortingOrder = originalSortingOrder;
 
         yield return new WaitForSeconds(.2f);
 
-        // Move shield to battle starting position
         Vector3 start = shield.transform.position;
 
-        Vector3 destination = new Vector3(
-            cam.transform.position.x,
-            cam.transform.position.y + shieldYOffset,
-            start.z);
+        Vector3 destination = new Vector3( cam.transform.position.x,cam.transform.position.y + shieldYOffset,start.z);
 
         float elapsed = 0f;
 
@@ -132,11 +109,9 @@ public class BattleTransitionScript : MonoBehaviour
         {
             elapsed += Time.deltaTime;
 
-            float t = Mathf.Clamp01(
-                elapsed / shieldMoveDuration);
+            float t = Mathf.Clamp01(elapsed / shieldMoveDuration);
 
-            shield.transform.position =
-                Vector3.Lerp(start, destination, t);
+            shield.transform.position = Vector3.Lerp(start, destination, t);
 
             yield return null;
         }
@@ -146,5 +121,6 @@ public class BattleTransitionScript : MonoBehaviour
         yield return new WaitForSeconds(.15f);
 
         GameManagerScript.instance.ChangeScene(battleScene);
+        GameManagerScript.instance.inBossFight = true; 
     }
 }
