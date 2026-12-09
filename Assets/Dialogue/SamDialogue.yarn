@@ -199,3 +199,35 @@ Sam: Really? Awesome! Thanks for letting me know!
 <<setBool "samSpeakerBack" true>>
 <<useAction>>
 ===
+
+title: SamClass
+---
+
+<<declare $SamGet = false>>
+<<if $SamGet>>
+    Sam: Let's get Stephen back!
+    <<stop>>
+<<else>>
+    <<jump SamClass2>>
+<<endif>>
+===
+
+title: SamClass2
+---
+
+Sam: I always end up late to class.
+-> \[ACTION\] Peter and I are confronting Willie. <<if getBool("gatheringPeople")>>
+    <<jump SamGather>>
+-> Try to be better, chud.
+    <<stop>>
+===
+
+title: SamGather
+---
+<<useAction>>
+Sam: Woah, Willie definitely has something to do with Stephen. Let's get him back!
+<<set $SamGet = true>>
+<<setBool "SamGot" true>>
+<<stop>>
+
+===

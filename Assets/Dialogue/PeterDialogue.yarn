@@ -7,7 +7,7 @@ title: Peter
 <<declare $PeterYapped = false>>
 
 <<if $helpedPeter>>
-    Peter: We can find him together!
+    Peter: Try to get Luke, Luca, and Sam to meet up during the chapel hour.
     <<stop>>
 <<endif>>
 
@@ -23,7 +23,7 @@ title: InquirePeter
 ---
 Peter: I miss Stephen so much! He randomly disappeared and I haven't seen him in days!
 
--> \[ACTION\] Does this mean anything to you? <<if getBool("hasItem1") and getBool("hasItem2")>>
+-> \[ACTION\] Does this mean anything to you? <<if getBool("hasPhoto")>>
     <<jump helpPeter>>
 -> Sorry, good luck with that.
     <<stop>>
@@ -33,17 +33,28 @@ title: helpPeter
 ---
 <<useAction>>
 <<set $helpedPeter = true>>
-Peter: No way! This is proof that Stephen is here! Let's go!
+Peter: No way! It's 100% Stephen in that photo. Why does it have claw marks? What's going on?
+Peter: We are going to need those closest to Stephen to solve this. Try to get Luke, Luca, and Sam to meet up during the chapel hour.
+<<setBool "gatheringPeople" true>>
 <<stop>>
 ===
 
 title: PeterClass
 ---
-Peter is taking his notes, paying you no mind...
-<<stop>>
+
+<<if getBool("gatheringPeople")>>
+    <<jump PeterClassRoute>>
+<<else>>
+    Peter is taking his notes, paying you no mind...
+    <<stop>>
+<<endif>>
 ===
 
+title: PeterClassRoute
+---
+Peter: Go talk to Luke, Luca, and Sam so we can all figure out what's going on with Stephen.
 
+===
 
 title: PeterLunch
 ---

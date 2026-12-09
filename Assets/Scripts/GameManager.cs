@@ -50,7 +50,7 @@ public class GameManagerScript : MonoBehaviour
     {
         { "hasChapelPass", true }, //should be false
         { "PersonalSpeaker", false },
-        { "hasPhoto", false },
+        { "hasPhoto", true }, //f
         { "hasPaper", 0 },
         { "teacherDistracted", false },
         { "teacherDistractedAt", -1 },
@@ -96,7 +96,12 @@ public class GameManagerScript : MonoBehaviour
         { "hasTowel", false }, //f
         { "lucaKnowsCreeking", false }, //f
         { "creekingComplete", false },
-        { "bossDefeated", false },
+
+        { "gatheringPeople", false}, //f
+        { "SamGot", false}, //f
+        { "LucaGot", false }, //f
+        { "LukeGot", false }, //f
+        { "bossDefeated", false } //f
     };
 
     public string bossScene = "BossFight";

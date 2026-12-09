@@ -2487,6 +2487,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 404095181825730971, guid: 499e7d7faf16d0b46aa1d2ef5f8b6e57, type: 3}
+      propertyPath: dialogueNode
+      value: SamClass
+      objectReference: {fileID: 0}
+    - target: {fileID: 404095181825730971, guid: 499e7d7faf16d0b46aa1d2ef5f8b6e57, type: 3}
       propertyPath: dialogueRunner
       value: 
       objectReference: {fileID: 428309557}

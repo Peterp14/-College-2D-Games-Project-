@@ -54,6 +54,13 @@ title: LucaLate
 
 title: LucaClass
 ---
+<<declare $LucaGet = false>>
+
+<<if $LucaGet>>
+    Luca: Let's confront Willie!
+    <<stop>>
+<<endif>>
+
 <<if !getBool("teacherDistracted") || getBool("lucaPath")>>
     <<if getBool("samBus")>>
         <<jump LucaClearClass>>
@@ -73,12 +80,26 @@ title: LucaClass
         <<jump LucaThrowSam>>
     -> \[ACTION\] Tell the Prof a joke.
         <<jump Joke>>
+    -> \[ACTION\] Peter and I are going to confront Willie.
+        <<jump LucaGather>>
     -> Go back.
         <<stop>>
 <<else>>
     Luca: Phew! I snuck in! What a relief!
     <<stop>>
 <<endif>>
+===
+
+title: LucaGather
+---
+<<useAction>>
+Luca: Woah woah woah. That sounds wild and all, but the Professor is definitely making me go to office hours for being late.
+Luca: I don't know about all that...
+Luca: Ok, I'm in. Let's find out what happened to Stephen!
+<<set $LucaGet = true>>
+<<setBool "LucaGot" true>>
+<<stop>>
+
 ===
 
 
