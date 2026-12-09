@@ -88,10 +88,7 @@ public class BattleTransitionScript : MonoBehaviour
             battleBackground.transform.position.z);
 
         // Place shield at center of player sprite
-        shield.transform.position = new Vector3(
-            playerSR.bounds.center.x,
-            playerSR.bounds.center.y-1,
-            shield.transform.position.z);
+        shield.transform.position = new Vector3(playerSR.bounds.center.x, playerSR.bounds.center.y-.2f,shield.transform.position.z);
 
         // Keep background black
         battleBackground.SetActive(true);
@@ -148,7 +145,6 @@ public class BattleTransitionScript : MonoBehaviour
 
         yield return new WaitForSeconds(.15f);
 
-        // Enter boss fight
         GameManagerScript.instance.ChangeScene(battleScene);
     }
 }

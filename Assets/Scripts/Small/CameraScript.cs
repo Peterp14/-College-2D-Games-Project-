@@ -30,19 +30,11 @@ public class CameraScript : MonoBehaviour
         if (target == null)
             return;
 
-        float x = Mathf.Clamp(
-            target.position.x + offset.x,
-            minX,
-            maxX
-        );
+        float x = Mathf.Clamp( target.position.x + offset.x, minX, maxX);
 
-        float y = Mathf.Clamp(
-            target.position.y + offset.y,
-            minY,
-            maxY
-        );
+        float y = Mathf.Clamp(target.position.y + offset.y,minY, maxY );
 
-        Vector3 targetPosition = new Vector3(x, y, offset.z);
+        Vector3 targetPosition = new Vector3(x, y, -10);
 
         if (target == player.transform)
         {
@@ -52,11 +44,7 @@ public class CameraScript : MonoBehaviour
         else
         {
             // Smooth following during cutscenes
-            transform.position = Vector3.Lerp(
-                transform.position,
-                targetPosition,
-                Mathf.Clamp01(followSpeed * Time.deltaTime)
-            );
+            transform.position = Vector3.Lerp(transform.position, targetPosition, Mathf.Clamp01(followSpeed * Time.deltaTime) );
         }
     }
 
@@ -82,5 +70,13 @@ public class CameraScript : MonoBehaviour
         }
 
         target = player.transform;
+    }
+
+    public void SetBounds(float minX, float maxX, float minY, float maxY)
+    {
+        this.minX = minX;
+        this.maxX = maxX;
+        this.minY = minY;
+        this.maxY = maxY;
     }
 }

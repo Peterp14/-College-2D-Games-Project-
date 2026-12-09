@@ -181,3 +181,13 @@ title: PosterRight
     You have nothing to put up on the wall.
 <<endif>>
 ===
+
+title: NextCaveRoom
+---
+Go to the next room?
+-> Yes.
+    <<NextCaveRoom>>
+    <<stop>>
+-> No.
+    <<stop>>
+===
