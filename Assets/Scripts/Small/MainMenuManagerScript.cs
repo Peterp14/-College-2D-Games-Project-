@@ -17,6 +17,8 @@ public class MainMenuManagerScript : MonoBehaviour
     public GameObject instructionScreen;
     public GameObject mainScreen;
 
+    public GameObject completionStar;
+
     private void Start()
     {
         usingChapelPass = chapelPass.GetComponentInChildren<Toggle>();
@@ -36,6 +38,8 @@ public class MainMenuManagerScript : MonoBehaviour
         {
             oldPhoto.SetActive(false);
         }
+
+        completionStar.SetActive(PlayerPrefs.GetInt("FinalRouteCompleted", 0) == 1);
     }
 
     public void Update()

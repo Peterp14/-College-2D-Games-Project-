@@ -61,3 +61,99 @@ title: LucaCave
 Luca: Man, this place is giving me the creeps.
 <<stop>>
 ===
+
+title: WillieDefeated
+---
+Sam: Is he finally down?
+
+Luke: I think so.
+
+Luca: L BOZO! 
+
+Peter: Lightwork no reaction. 
+Peter: Now, time to see who this tyrant is...  
+
+<<stop>>
+===
+
+title: StephenRevealed
+---
+Peter: STEPHEN?!
+
+Sam: WHAT?!
+
+Luca: Stephen was Willie this whole time?!
+
+-> What the heck is going on?
+
+Peter: Stephen! You're alive! And you're Willie??!! 
+
+Stephen: Huh!? What are you talking about? And why does everything hurt?
+
+-> We might have beaten you up a little.
+    Stephen: You did WHAT?
+-> Do you remember anything?
+    Stephen: Not really...
+-> It's a long story.
+
+Stephen: The last thing I remember was walking back from chapel.
+
+Stephen: Everything after that is a blur.
+
+Peter: Something must have been controlling him.
+
+Luke: That would explain why he disappeared.
+
+Sam: And why Willie was acting so insane.
+
+Luca: Can we figure this out somewhere that isn't a creepy cave?
+
+Stephen: Wait... are those all chapel credits?
+
+-> You've been pretty busy.
+-> We'll explain later.
+
+Peter: Yea lets get out of this heck hole. 
+
+Stephen: Thanks, guys.
+
+After helping Stephen to his feet, you all make your way out of the cave.
+
+<<stop>>
+===
+
+title: FinalHall
+---
+Peter: I still can't believe we actually found you.
+
+Stephen: I still can't believe you guys beat me up.
+
+Sam: In our defense, you were trying to kill us.
+
+Luke: Multiple times. And stealing everyone's chapel credits.
+
+Stephen: Okay, okay. I get it.
+
+Peter: And killing people... 
+
+Peter: We're just glad you're back.
+
+Stephen: Seriously, thanks for coming after me.
+
+Stephen: Especially you.
+
+-> That's what friends are for.
+    Stephen: I owe you one.
+-> You owe me some chapel credits.
+    Stephen: I think I can arrange that.
+-> Let's never do that again.
+    Stephen: Deal.
+
+Sam: So... what are we doing tomorrow?
+
+Luke: Hopefully something normal for once.
+
+Stephen: See you guys tomorrow!
+
+<<stop>>
+===
