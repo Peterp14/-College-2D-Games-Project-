@@ -48,9 +48,9 @@ public class GameManagerScript : MonoBehaviour
     //flags in dictionary for organization
     public Dictionary<string, object> flags = new Dictionary<string, object>
     {
-        { "hasChapelPass", true }, //should be false
+        { "hasChapelPass", false }, //should be false
         { "PersonalSpeaker", false },
-        { "hasPhoto", true }, //f
+        { "hasPhoto", false }, //f
         { "hasPaper", 0 },
         { "teacherDistracted", false },
         { "teacherDistractedAt", -1 },
@@ -86,7 +86,7 @@ public class GameManagerScript : MonoBehaviour
         { "creekingPlan", false }, //should be false
         { "coffeeGirlInvited", false }, //should be false
         { "lucaKnowsQuad", false }, //should be false
-        { "lucaOfficeHours", false }, //should be true 
+        { "lucaOfficeHours", true }, //should be true 
         { "lukeCreeking", false }, //f
         { "spikeballPlan", false }, //f
         { "hasSpikeballNet", false }, //f
@@ -382,16 +382,20 @@ public class GameManagerScript : MonoBehaviour
         }
 
 
-        if (currentPeriod == TimePeriod.EndOfDay &&actionsRemaining == 4 && hallEndOfDayCutscenes != null)
+        if (currentPeriod == TimePeriod.EndOfDay && actionsRemaining == 4 && hallEndOfDayCutscenes != null)
         {
-            if (GetBool("creekingComplete"))
+            if (GetBool("bossDefeated"))
+            {
+                StartCoroutine(WaitForEvent(hallEndOfDayCutscenes.FinalEnding()));
+            }
+            else if (GetBool("creekingComplete"))
             {
                 // Mission 3 completed
-                StartCoroutine(WaitForEvent( hallEndOfDayCutscenes.EndOfDayComplete()));
+                StartCoroutine(WaitForEvent(hallEndOfDayCutscenes.EndOfDayComplete()));
             }
             else if (!GetBool("hasChapelPass"))
             {
-                // Mission 1 - Sam checks your chapel credits
+                // Mission 1
                 StartCoroutine(WaitForEvent(hallEndOfDayCutscenes.SamHello()));
             }
             else if (GetBool("samKnockedOut"))
@@ -399,7 +403,7 @@ public class GameManagerScript : MonoBehaviour
                 // Mission 2 completed
                 SetFlag("PersonalSpeaker", true);
 
-                StartCoroutine(WaitForEvent( hallEndOfDayCutscenes.EndOfDayComplete()));
+                StartCoroutine(WaitForEvent(hallEndOfDayCutscenes.EndOfDayComplete()));
             }
         }
 

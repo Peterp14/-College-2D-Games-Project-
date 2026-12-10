@@ -1,3 +1,4 @@
+
 using System.Collections;
 using UnityEngine;
 using Yarn.Unity;
@@ -17,8 +18,15 @@ public class HallEndOfDayCutsceneScript : MonoBehaviour
 
     public Transform playerDespawn;
 
-    public GameObject completeScreen; 
+    public GameObject completeScreen;
 
+    private bool finalEndingStarted = false;
+
+    [Header("Final Ending")]
+    public GameObject peter;
+    public GameObject luke;
+    public GameObject luca;
+    public GameObject stephen;
 
     void Start()
     {
@@ -32,11 +40,49 @@ public class HallEndOfDayCutsceneScript : MonoBehaviour
             manager = FindFirstObjectByType<GameManagerScript>();
         }
 
-        if (manager.GetBool("hasChapelPass"))
+        bool bossDefeated = manager.GetBool("bossDefeated");
+
+       
+        if (bossDefeated)
+        {
+            sam.SetActive(true);
+            willie.SetActive(false);
+            peter.SetActive(true);
+            luke.SetActive(true);
+            luca.SetActive(true);
+            stephen.SetActive(true);
+            StartCoroutine(FinalEnding()); 
+        }
+        else if (manager.GetBool("hasChapelPass"))
         {
             sam.SetActive(false);
         }
+    }
 
+    public IEnumerator FinalEnding()
+    {
+        if (finalEndingStarted)
+            yield break;
+
+        finalEndingStarted = true;
+
+        player.inCutscene = true;
+
+        player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+        player.GetComponent<Animator>().SetBool("isMoving", false);
+
+        yield return new WaitForSeconds(1f);
+
+        dialogueRunner.StartDialogue("FinalHall");
+
+        yield return new WaitUntil(() => !dialogueRunner.IsDialogueRunning);
+
+        yield return new WaitForSeconds(.5f);
+
+        PlayerPrefs.SetInt("FinalRouteCompleted", 1);
+        PlayerPrefs.Save();
+
+        yield return EndOfDayComplete();
     }
 
     public IEnumerator SamHello()
@@ -47,26 +93,21 @@ public class HallEndOfDayCutsceneScript : MonoBehaviour
         Animator animator = sam.GetComponent<Animator>();
         SpriteRenderer sprite = sam.GetComponent<SpriteRenderer>();
 
-        // Remember Sam's original position
         Vector3 originalPosition = characterPosition.position;
 
-        // Position directly in front of the player
-        Vector3 destination = new Vector3(player.transform.position.x - 2.5f, player.transform.position.y, characterPosition.position.z  );
+        Vector3 destination = new Vector3(player.transform.position.x - 2.5f, player.transform.position.y, characterPosition.position.z);
 
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(.5f);
+
         sprite.flipX = destination.x < characterPosition.position.x;
-        yield return new WaitForSeconds(0.5f);
 
-        // Walk toward the player
+        yield return new WaitForSeconds(.5f);
+
         animator.SetBool("Moving", true);
 
-        while (Vector2.Distance(characterPosition.position, destination) > 0.05f)
+        while (Vector2.Distance(characterPosition.position, destination) > .05f)
         {
-            characterPosition.position = Vector3.MoveTowards(
-                characterPosition.position,
-                destination,
-                7f * Time.deltaTime
-            );
+            characterPosition.position = Vector3.MoveTowards(characterPosition.position, destination, 7f * Time.deltaTime);
 
             yield return null;
         }
@@ -74,23 +115,17 @@ public class HallEndOfDayCutsceneScript : MonoBehaviour
         characterPosition.position = destination;
         animator.SetBool("Moving", false);
 
-        // Start Sam's dialogue
         dialogueRunner.StartDialogue("SamEndOfDay");
 
         yield return new WaitUntil(() => !dialogueRunner.IsDialogueRunning);
 
-        // Walk back to original position
         animator.SetBool("Moving", true);
 
         sprite.flipX = originalPosition.x < characterPosition.position.x;
 
-        while (Vector2.Distance(characterPosition.position, originalPosition) > 0.05f)
+        while (Vector2.Distance(characterPosition.position, originalPosition) > .05f)
         {
-            characterPosition.position = Vector3.MoveTowards(
-                characterPosition.position,
-                originalPosition,
-                7f * Time.deltaTime
-            );
+            characterPosition.position = Vector3.MoveTowards(characterPosition.position, originalPosition, 7f * Time.deltaTime);
 
             yield return null;
         }
@@ -121,18 +156,11 @@ public class HallEndOfDayCutsceneScript : MonoBehaviour
         float playerSpeed = 8f;
         float willieSpeed = 10f;
 
-        // Both move until Willie catches the player
         while (Vector2.Distance(willie.transform.position, playerTransform.position) > 3f)
         {
-            // Player walks left
             playerTransform.position += Vector3.left * playerSpeed * Time.deltaTime;
 
-            // Willie chases the player
-            willie.transform.position = Vector3.MoveTowards(
-                willie.transform.position,
-                playerTransform.position,
-                willieSpeed * Time.deltaTime
-            );
+            willie.transform.position = Vector3.MoveTowards(willie.transform.position, playerTransform.position, willieSpeed * Time.deltaTime);
 
             yield return null;
         }
@@ -155,7 +183,6 @@ public class HallEndOfDayCutsceneScript : MonoBehaviour
     {
         player.inCutscene = true;
 
-
         Transform playerTransform = player.transform;
         Animator playerAnimator = player.GetComponent<Animator>();
         SpriteRenderer playerSprite = player.GetComponent<SpriteRenderer>();
@@ -165,11 +192,11 @@ public class HallEndOfDayCutsceneScript : MonoBehaviour
         playerAnimator.SetBool("isMoving", true);
 
         float playerSpeed = 4f;
+
         completeScreen.SetActive(true);
 
         while (Vector2.Distance(playerDespawn.position, playerTransform.position) > 1f)
         {
-            // Player walks left
             playerTransform.position += Vector3.left * playerSpeed * Time.deltaTime;
 
             yield return null;
@@ -177,12 +204,11 @@ public class HallEndOfDayCutsceneScript : MonoBehaviour
 
         playerAnimator.SetBool("isMoving", false);
 
-
         yield return new WaitForSeconds(1f);
 
         player.gameObject.SetActive(false);
-        yield return new WaitForSeconds(1f);
 
+        yield return new WaitForSeconds(1f);
     }
 
     public void End()

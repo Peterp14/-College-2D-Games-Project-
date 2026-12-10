@@ -30,6 +30,7 @@ public class CaveCutsceneScript : MonoBehaviour
     private int currentRoom = 0;
     private bool transitioning = false;
 
+    [Header("Final Den")]
     public GameObject peter;
     public GameObject luke;
     public GameObject luca;
@@ -41,6 +42,12 @@ public class CaveCutsceneScript : MonoBehaviour
 
     public float cutsceneMoveSpeed = 3f;
 
+    [Header("Post Fight")]
+    public GameObject defeatedWillie;
+    public GameObject stephenID;
+    public GameObject stephen;
+    public Transform postFightPlayerSpawn;
+
     void Start()
     {
         dialogueRunner.AddCommandHandler("NextCaveRoom", NextRoom);
@@ -49,7 +56,7 @@ public class CaveCutsceneScript : MonoBehaviour
 
         fadeOverlay.alpha = 0;
 
-        if (GameManagerScript.instance.restartAtFinalDen)
+        if (GameManagerScript.instance.restartAtFinalDen || GameManagerScript.instance.GetBool("bossDefeated"))
         {
             currentRoom = 3;
 
@@ -65,6 +72,11 @@ public class CaveCutsceneScript : MonoBehaviour
         }
 
         UpdateCameraBounds();
+
+        if (GameManagerScript.instance.GetBool("bossDefeated"))
+        {
+            StartCoroutine(FinalCaveCutscene());
+        }
     }
 
     public IEnumerator NextRoom()
@@ -79,7 +91,6 @@ public class CaveCutsceneScript : MonoBehaviour
         player.inCutscene = true;
 
         player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
-
         player.GetComponent<Animator>().SetBool("Moving", false);
 
         WilliePatrolScript willie = rooms[currentRoom].GetComponentInChildren<WilliePatrolScript>();
@@ -109,7 +120,6 @@ public class CaveCutsceneScript : MonoBehaviour
         if (willie != null)
             willie.enabled = false;
 
-      
         yield return null;
 
         yield return Fade(0);
@@ -125,7 +135,7 @@ public class CaveCutsceneScript : MonoBehaviour
     {
         CameraBounds bounds = roomBounds[currentRoom];
 
-        cameraScript.SetBounds(bounds.minX, bounds.maxX,bounds.minY, bounds.maxY);
+        cameraScript.SetBounds(bounds.minX, bounds.maxX, bounds.minY, bounds.maxY);
     }
 
     IEnumerator Fade(float target)
@@ -190,7 +200,7 @@ public class CaveCutsceneScript : MonoBehaviour
         player.inCutscene = true;
 
         player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
-        player.GetComponent<Animator>().SetBool("isMoving", false);
+        player.GetComponent<Animator>().SetBool("Moving", false);
 
         GameManagerScript.instance.GetComponent<AudioSource>().Stop();
 
@@ -203,9 +213,54 @@ public class CaveCutsceneScript : MonoBehaviour
         SpriteRenderer sr = sam.GetComponent<SpriteRenderer>();
         sr.flipX = false;
 
-        // Willie faces the player
-        //FaceTowards(willie, player.gameObject);
+        yield return new WaitForSeconds(.5f);
+    }
+
+    IEnumerator FinalCaveCutscene()
+    {
+        // Set up the post-fight room
+        player.inCutscene = true;
+
+        player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+        player.GetComponent<Animator>().SetBool("Moving", false);
+
+        willie.SetActive(false);
+        defeatedWillie.SetActive(true);
+        stephenID.SetActive(false);
+        stephen.SetActive(false);
+
+        player.transform.position = postFightPlayerSpawn.position;
+
+        yield return new WaitForSeconds(1f);
+
+        // Dialogue before removing Willie's mask
+        dialogueRunner.StartDialogue("WillieDefeated");
+
+        yield return new WaitUntil(() => !dialogueRunner.IsDialogueRunning);
+
+        // Fade out and remove the mask
+        yield return Fade(1f);
+
+        defeatedWillie.SetActive(false);
+        stephen.SetActive(true);
+
+        yield return new WaitForSeconds(.3f);
+
+        yield return Fade(0f);
 
         yield return new WaitForSeconds(.5f);
+
+        // Reveal Stephen
+        dialogueRunner.StartDialogue("StephenRevealed");
+
+        yield return new WaitUntil(() => !dialogueRunner.IsDialogueRunning);
+
+        // Fade out as everyone leaves the cave
+        yield return Fade(1f);
+
+        yield return new WaitForSeconds(.5f);
+
+        GameManagerScript.instance.currentPeriod = GameManagerScript.TimePeriod.EndOfDay;
+        GameManagerScript.instance.ChangeScene("HallAfternoon");
     }
 }
