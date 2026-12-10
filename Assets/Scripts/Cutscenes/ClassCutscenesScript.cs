@@ -20,6 +20,8 @@ public class ClassCutsceneScript : MonoBehaviour
 
     public GameObject luke;
     public GameObject peter;
+    public GameObject coffeeGirl;
+    public GameObject cgCoffee;
 
     public DialogueRunner dialogueRunner;
     private GameManagerScript manager;
@@ -67,6 +69,8 @@ public class ClassCutsceneScript : MonoBehaviour
             peter.SetActive(false);
             luke.SetActive(false);
             yourSeat.SetActive(false);
+            coffeeGirl.SetActive(false);
+            cgCoffee.SetActive(false);
             //luca.SetActive(false);
             //sam.SetActive(false);
 

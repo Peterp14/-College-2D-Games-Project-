@@ -32,6 +32,7 @@ public class GameManagerScript : MonoBehaviour
     private PeriodCheckpoint checkpoint;
 
     public GameObject pause;
+    public GameObject hints;
 
     AudioSource aSource;
     public AudioClip actionSound;
@@ -133,9 +134,29 @@ public class GameManagerScript : MonoBehaviour
         }
         else if (Keyboard.current.escapeKey.wasPressedThisFrame && paused)
         {
-            UnPause();
+            if (hints.activeSelf)
+            {
+                UnshowHints();
+            }
+            else
+            {
+                UnPause();
+            }
         }
     }
+
+    public void ShowHints()
+    {
+        pause.SetActive(false);
+        hints.SetActive(true);
+    }
+
+    public void UnshowHints()
+    {
+        hints.SetActive(false);
+        pause.SetActive(true);
+    }
+
     void Awake()
     {
         if (instance == null)

@@ -4618,6 +4618,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Worker
       objectReference: {fileID: 0}
+    - target: {fileID: 1236665778542074220, guid: 87f959c27ba9f22469a3c676f4012280, type: 3}
+      propertyPath: m_Size.x
+      value: 1.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 1236665778542074220, guid: 87f959c27ba9f22469a3c676f4012280, type: 3}
+      propertyPath: m_Size.y
+      value: 1.3638911
+      objectReference: {fileID: 0}
+    - target: {fileID: 1236665778542074220, guid: 87f959c27ba9f22469a3c676f4012280, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.120000005
+      objectReference: {fileID: 0}
+    - target: {fileID: 1236665778542074220, guid: 87f959c27ba9f22469a3c676f4012280, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.023911387
+      objectReference: {fileID: 0}
     - target: {fileID: 5398571536204860821, guid: 87f959c27ba9f22469a3c676f4012280, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.69

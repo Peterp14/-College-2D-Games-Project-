@@ -328,6 +328,8 @@ MonoBehaviour:
   - {fileID: 1089812451}
   luke: {fileID: 260170379}
   peter: {fileID: 682203969}
+  coffeeGirl: {fileID: 1789727558}
+  cgCoffee: {fileID: 660917467}
   dialogueRunner: {fileID: 428309557}
   moveSpeed: 7
   cameraScript: {fileID: 42977770}
