@@ -1,0 +1,61 @@
+﻿title: WillieConfrontAll
+---
+Peter: Let's go! I'm glad you were able to get everyone.
+Luke: Hurry up, I have programming to be doing.
+Sam: Yea, let's get going, I have a spikeball game to play.
+Luca: I just want to avoid going to office hours.
+Luca: And class in general.
+
+<<WillieConfrontSetOff>>
+
+===
+
+title: WillieConfrontMissingAll
+---
+Peter: Funnnnnnkkkkkkk.
+Peter: Dude, you didn't get anyone...
+Peter: Chud.
+<<jump WillieConfrontMurk>>
+===
+
+title: WillieConfrontMissing2
+---
+Peter: I don't think there's enough of us to successfully take Willie on...
+<<jump WillieConfrontMurk>>
+===
+
+title: WillieConfrontMissingLuca
+---
+Peter: We are missing Luca... I think we should be fine though.
+<<jump WillieConfrontMurk>>
+===
+
+title: WillieConfrontMissingLuke
+---
+Peter: We are missing Luke... I think we should be fine though.
+<<jump WillieConfrontMurk>>
+===
+
+title: WillieConfrontMissingSam
+---
+Peter: We are missing Sam... I think we should be fine though.
+<<jump WillieConfrontMurk>>
+===
+
+title: WillieConfrontMurk
+---
+<<WillieDeath>>
+
+===
+
+title: OutsideWillieDen
+---
+Peter: The photo shows that Stephen was here at the entrance to Willie's den...
+Peter: The photo shows that Stephen was here at the entrance to Willie's den...
+Luca: Imagine if I was creeked and somehow ended up in here! Yikes!
+Luke: This is why we don't touch grass.
+Sam: I did not sign up for this when I became an RA.
+
+<<changeScene "Willie'sDen">>
+
+===

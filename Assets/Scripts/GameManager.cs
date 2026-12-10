@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.InputSystem;
@@ -241,6 +242,7 @@ public class GameManagerScript : MonoBehaviour
             dialogueRunner.AddCommandHandler("GotCredit", GotCredit);
             dialogueRunner.AddCommandHandler("EndWillieDeath", EndWillieDeath);
             dialogueRunner.AddCommandHandler("EndOfDayComplete", EndOfDayComplete);
+            dialogueRunner.AddCommandHandler("WillieDeath", WillieDeath);
 
         }
 
@@ -457,6 +459,10 @@ public class GameManagerScript : MonoBehaviour
             dialogueRunner.StartDialogue("LukeHappyWithParty");
         }
 
+        if (currentPeriod == TimePeriod.Chapel && GetBool("gatheringPeople"))
+        {
+            StartCoroutine(WaitForEvent(quadCutscenes.WillieGather()));
+        }
         if (currentPeriod == TimePeriod.Lunch && actionsRemaining == 5 && GetBool("lucaPath"))
         {
             if (!GetBool("hasSpikeball") || !GetBool("hasSpikeballNet"))
@@ -621,7 +627,14 @@ public class GameManagerScript : MonoBehaviour
 
         yield return StartCoroutine(quadCutscenes.WillieDeath());
 
-        GameOver("Willie caught you skipping chapel!");
+        if (GetBool("gatheringPeople"))
+        {
+            GameOver("Willie attacked you due to lack of safety in numbers");
+        }
+        else
+        {
+            GameOver("Willie caught you skipping chapel!");
+        }
     }
     private void EndWillieDeath()
     {

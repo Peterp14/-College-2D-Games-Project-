@@ -85,6 +85,19 @@ public class QuadCutsceneScript : MonoBehaviour
 
     public Transform creekBlockedPosition;
     public Transform creekBlockedCoffeeGirlPosition;
+    public Transform playerConfrontPosition;
+    public Transform peterConfrontPosition;
+    public Transform lucaConfrontPosition;
+    public Transform samConfrontPosition;
+    public Transform lukeConfrontPosition;
+    public Transform playerDenPosition;
+    public Transform peterDenPosition;
+    public Transform lucaDenPosition;
+    public Transform samDenPosition;
+    public Transform lukeDenPosition;
+    public Camera denCamera;
+
+    public float denCharacterScale;
 
 
     void Start()
@@ -108,6 +121,7 @@ public class QuadCutsceneScript : MonoBehaviour
             dialogueRunner.AddCommandHandler("removeSpikeballNet", removeSpikeballNet);
             dialogueRunner.AddCommandHandler("FailedLift", FailedLift);
             dialogueRunner.AddCommandHandler("FinishCreeking", FinishCreeking);
+            dialogueRunner.AddCommandHandler("WillieConfrontSetOff", WillieConfrontSetOff);
         }
 
         if (FindAnyObjectByType<GameManagerScript>() != null)
@@ -207,9 +221,37 @@ public class QuadCutsceneScript : MonoBehaviour
         if (coffeeGirl != null) coffeeGirl.SetActive(false);
         if (creekArea != null) creekArea.SetActive(false);
         if (creekCamera != null) creekCamera.gameObject.SetActive(false);
+        if (denCamera != null) denCamera.gameObject.SetActive(false);
         if (fadeOverlay != null) fadeOverlay.alpha = 0;
         if (manager.IsPeriod("Afternoon") && manager.GetBool("lucaPath"))
             SetupCreekingAfternoon();
+
+        if(manager.GetBool("gatheringPeople"))
+        {
+            player.transform.position = playerConfrontPosition.position;
+            peter.transform.position = peterConfrontPosition.position;
+            peter.SetActive(true);
+        }
+
+        if(manager.GetBool("SamGot"))
+        {
+            sam.transform.position = samConfrontPosition.position;
+            sam.SetActive(true);
+            spikeball.SetActive(false);
+            speaker.SetActive(false);
+            spikeBallDude.SetActive(false);
+        }
+        if (manager.GetBool("LukeGot"))
+        {
+            luke.transform.position = lukeConfrontPosition.position;
+            luke.SetActive(true);
+        }
+        if (manager.GetBool("LucaGot"))
+        {
+            luca.transform.position = lucaConfrontPosition.position;
+            luca.SetActive(true);
+        }
+
     }
 
     public IEnumerator WillieDeath()
@@ -250,7 +292,7 @@ public class QuadCutsceneScript : MonoBehaviour
         // Start dialogue
         //dialogueRunner.StartDialogue("WillieDeath");
 
-        yield return new WaitUntil(() => !dialogueRunner.IsDialogueRunning);
+        //yield return new WaitUntil(() => !dialogueRunner.IsDialogueRunning);
         player.inCutscene = true;
 
     }
@@ -1273,6 +1315,75 @@ public class QuadCutsceneScript : MonoBehaviour
         manager.ChangeScene("HallAfternoon");
     }
 
+    public IEnumerator WillieGather()
+    {
+        player.inCutscene = true;
+        if (manager.GetBool("LucaGot") && manager.GetBool("LukeGot") && manager.GetBool("SamGot"))
+        {
+            dialogueRunner.StartDialogue("WillieConfrontAll");
+        }
+        else if (!manager.GetBool("LucaGot") && !manager.GetBool("LukeGot") && !manager.GetBool("SamGot"))
+        {
+            dialogueRunner.StartDialogue("WillieConfrontMissingAll");
+        }
+        else if ((!manager.GetBool("LucaGot") && !manager.GetBool("LukeGot")) || (!manager.GetBool("SamGot") && !manager.GetBool("LukeGot")) || (!manager.GetBool("LucaGot") && !manager.GetBool("SamGot")))
+        {
+            dialogueRunner.StartDialogue("WillieConfrontMissing2");
+        }
+        else if (!manager.GetBool("LucaGot"))
+        {
+            dialogueRunner.StartDialogue("WillieConfrontMissingLuca");
+        }
+        else if (!manager.GetBool("SamGot"))
+        {
+            dialogueRunner.StartDialogue("WillieConfrontMissingSam");
+        }
+        else if (!manager.GetBool("LukeGot"))
+        {
+            dialogueRunner.StartDialogue("WillieConfrontMissingLuke");
+        }
+        yield return new WaitForSeconds(1f);
+    }
+
+    private void DenSetup()
+    {
+        player.transform.position = playerDenPosition.position;
+        peter.transform.position = peterDenPosition.position;
+        sam.transform.position = samDenPosition.position;
+        luke.transform.position = lukeDenPosition.position;
+        luca.transform.position = lucaDenPosition.position;
+
+        player.transform.localScale *= denCharacterScale;
+        luca.transform.localScale *= denCharacterScale;
+        sam.transform.localScale *= denCharacterScale;
+        peter.transform.localScale *= denCharacterScale;
+        luke.transform.localScale *= denCharacterScale;
+
+        cameraScript.enabled = false;
+        Camera quadCamera = cameraScript.GetComponent<Camera>();
+        if (quadCamera == null) quadCamera = Camera.main;
+        if (quadCamera != null) quadCamera.enabled = false;
+        denCamera.gameObject.SetActive(true);
+        denCamera.enabled = true;
+
+    }
+
+    public IEnumerator WillieConfrontSetOff()
+    {
+        yield return new WaitForSeconds(1f);
+
+        yield return Fade(1);
+
+        DenSetup();
+
+        yield return Fade(0);
+
+        dialogueRunner.StartDialogue("OutsideWillieDen");
+
+        yield return null;
+
+
+    }
 
     public IEnumerator ThrowLuca() { yield return Toss(luca); }
     public IEnumerator ThrowCoffeeGirl() { yield return Toss(coffeeGirl); }

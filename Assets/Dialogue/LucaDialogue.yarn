@@ -80,7 +80,7 @@ title: LucaClass
         <<jump LucaThrowSam>>
     -> \[ACTION\] Tell the Prof a joke.
         <<jump Joke>>
-    -> \[ACTION\] Peter and I are going to confront Willie.
+    -> \[ACTION\] Peter and I are going to confront Willie. <<if getBool("gatheringPeople")>>
         <<jump LucaGather>>
     -> Go back.
         <<stop>>
