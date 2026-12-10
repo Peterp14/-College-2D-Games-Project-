@@ -409,7 +409,7 @@ GameObject:
   - component: {fileID: 69141101}
   - component: {fileID: 69141100}
   m_Layer: 5
-  m_Name: Speaker
+  m_Name: LeftPhoto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -455,7 +455,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Personal Speaker
+  m_text: Left Photo
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -482,7 +482,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 25.05
+  m_fontSize: 43.65
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -547,7 +547,7 @@ GameObject:
   - component: {fileID: 161283174}
   - component: {fileID: 161283173}
   m_Layer: 5
-  m_Name: Old Photo
+  m_Name: Right Photo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -573,7 +573,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Old Photo
+  m_text: Right Photo
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -600,7 +600,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 44.75
+  m_fontSize: 38.2
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -3120,8 +3120,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   chapelPass: {fileID: 1409195790}
-  personalSpeaker: {fileID: 69141098}
-  oldPhoto: {fileID: 161283172}
+  photoLeft: {fileID: 69141098}
+  photoRight: {fileID: 161283172}
   instructionScreen: {fileID: 695305011}
   mainScreen: {fileID: 798773480}
   completionStar: {fileID: 653402178}

@@ -6937,6 +6937,14 @@ PrefabInstance:
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2039993384394921788, guid: 41284d99cae894f41adc31fe7dc53467, type: 3}
+      propertyPath: m_SortingLayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2039993384394921788, guid: 41284d99cae894f41adc31fe7dc53467, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 986201067
+      objectReference: {fileID: 0}
     - target: {fileID: 3248425124547621785, guid: 41284d99cae894f41adc31fe7dc53467, type: 3}
       propertyPath: m_Enabled
       value: 0
