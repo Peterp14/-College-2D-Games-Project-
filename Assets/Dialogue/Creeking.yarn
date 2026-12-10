@@ -154,4 +154,10 @@ Luca: NOOOOOO!
 <<stop>>
 ===
 
+title: SpikeballFailed
+---
+Luca: Ah man, we didn't get the spikeball stuff! She won't show up now, we had one job, dude.
 
+<<gameOver "You failed to get the spikeball equipment!">>
+<<stop>>
+===

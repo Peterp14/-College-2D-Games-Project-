@@ -7,12 +7,12 @@ using UnityEngine.UI;
 public class MainMenuManagerScript : MonoBehaviour
 {
     [SerializeField] private GameObject chapelPass;
-    [SerializeField] private GameObject personalSpeaker;
-    [SerializeField] private GameObject oldPhoto;
+    [SerializeField] private GameObject photoLeft;
+    [SerializeField] private GameObject photoRight;
 
     private Toggle usingChapelPass;
-    private Toggle usingSpeaker;
-    private Toggle usingPhoto;
+    private Toggle usingPhotoLeft;
+    private Toggle usingPhotoRight;
 
     public GameObject instructionScreen;
     public GameObject mainScreen;
@@ -27,16 +27,16 @@ public class MainMenuManagerScript : MonoBehaviour
             chapelPass.SetActive(false);
         }
 
-        usingSpeaker = personalSpeaker.GetComponentInChildren<Toggle>();
-        if (PlayerPrefs.GetInt("PersonalSpeaker") == 0)
+        usingPhotoLeft = photoLeft.GetComponentInChildren<Toggle>();
+        if (PlayerPrefs.GetInt("PhotoLeft") == 0)
         {
-            personalSpeaker.SetActive(false);
+            photoLeft.SetActive(false);
         }
 
-        usingPhoto = oldPhoto.GetComponentInChildren<Toggle>();
-        if (PlayerPrefs.GetInt("hasPhoto") == 0)
+        usingPhotoRight = photoRight.GetComponentInChildren<Toggle>();
+        if (PlayerPrefs.GetInt("PhotoRight") == 0)
         {
-            oldPhoto.SetActive(false);
+            photoRight.SetActive(false);
         }
 
         completionStar.SetActive(PlayerPrefs.GetInt("FinalRouteCompleted", 0) == 1);
@@ -61,22 +61,22 @@ public class MainMenuManagerScript : MonoBehaviour
             PlayerPrefs.SetInt("usingChapelPass", 0);
         }
 
-        if (PlayerPrefs.GetInt("PersonalSpeaker") == 1 && usingSpeaker.isOn)
+        if (PlayerPrefs.GetInt("PhotoLeft") == 1 && usingPhotoLeft.isOn)
         {
-            PlayerPrefs.SetInt("usingSpeaker", 1);
+            PlayerPrefs.SetInt("usingPhotoLeft", 1);
         }
         else
         {
-            PlayerPrefs.SetInt("usingSpeaker", 0);
+            PlayerPrefs.SetInt("usingPhotoLeft", 0);
         }
 
-        if (PlayerPrefs.GetInt("hasPhoto") == 1 && usingPhoto.isOn)
+        if (PlayerPrefs.GetInt("PhotoRight") == 1 && usingPhotoRight.isOn)
         {
-            PlayerPrefs.SetInt("usingPhoto", 1);
+            PlayerPrefs.SetInt("usingPhotoRight", 1);
         }
         else
         {
-            PlayerPrefs.SetInt("usingPhoto", 0);
+            PlayerPrefs.SetInt("usingPhotoRight", 0);
         }
 
         PlayerPrefs.Save();
