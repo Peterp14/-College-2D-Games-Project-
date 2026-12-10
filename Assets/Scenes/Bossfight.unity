@@ -709,7 +709,7 @@ MonoBehaviour:
   win: {fileID: 1031948078}
   dialogue: {fileID: 87629581}
   shieldBlock: {fileID: 8300000, guid: b212adabbdff2da41ad157e340f7d202, type: 3}
-  gameTurn: 0
+  gameTurn: 10
   rain: 0
 --- !u!4 &342384485
 Transform:

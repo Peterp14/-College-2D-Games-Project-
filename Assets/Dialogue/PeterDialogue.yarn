@@ -23,10 +23,25 @@ title: InquirePeter
 ---
 Peter: I miss Stephen so much! He randomly disappeared and I haven't seen him in days!
 
--> \[ACTION\] Does this mean anything to you? <<if getBool("hasPhoto")>>
+-> Does this mean anything to you? (Right Photo) <<if getBool("PhotoRight")>>
+    <<jump PeterLeft>>
+-> Does this mean anything to you? (Left Photo) <<if getBool("PhotoLeft")>>
+    <<jump PeterRight>>
+-> \[ACTION\] Does this mean anything to you? (Full Photo) <<if getBool("PhotoRight") and getBool("PhotoLeft")>>
     <<jump helpPeter>>
 -> Sorry, good luck with that.
     <<stop>>
+===
+
+title: PeterLeft
+---
+Peter: Picture of Willie, I don't trust him at all but this doesn't give me any evidence... 
+Looks like this is only half the photo...
+===
+title: PeterRight
+---
+Peter: A picture of Stephen! Hmmmm doesn't give me much info though, thanks for finding this though.
+Looks like this is only half the photo...
 ===
 
 title: helpPeter

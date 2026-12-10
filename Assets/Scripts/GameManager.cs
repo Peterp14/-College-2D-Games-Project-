@@ -33,6 +33,7 @@ public class GameManagerScript : MonoBehaviour
     private PeriodCheckpoint checkpoint;
 
     public GameObject pause;
+    public GameObject hints;
 
     AudioSource aSource;
     public AudioClip actionSound;
@@ -49,9 +50,9 @@ public class GameManagerScript : MonoBehaviour
     //flags in dictionary for organization
     public Dictionary<string, object> flags = new Dictionary<string, object>
     {
-        { "hasChapelPass", true }, //should be false
-        { "PersonalSpeaker", false },
-        { "hasPhoto", true }, //f
+        { "hasChapelPass", false }, //should be false
+        { "PhotoLeft", false },
+        { "PhotoRight", false }, //f
         { "hasPaper", 0 },
         { "teacherDistracted", false },
         { "teacherDistractedAt", -1 },
@@ -87,7 +88,7 @@ public class GameManagerScript : MonoBehaviour
         { "creekingPlan", false }, //should be false
         { "coffeeGirlInvited", false }, //should be false
         { "lucaKnowsQuad", false }, //should be false
-        { "lucaOfficeHours", false }, //should be true 
+        { "lucaOfficeHours", true }, //should be true 
         { "lukeCreeking", false }, //f
         { "spikeballPlan", false }, //f
         { "hasSpikeballNet", false }, //f
@@ -112,17 +113,17 @@ public class GameManagerScript : MonoBehaviour
 
     private void Start()
     {
-        if (PlayerPrefs.HasKey("usingChapelPass") && PlayerPrefs.GetInt("usingChapelPass") == 1)
+        if (PlayerPrefs.GetInt("usingChapelPass", 0) == 1)
         {
             SetFlag("hasChapelPass", true);
         }
-        if (PlayerPrefs.HasKey("usingSpeaker") && PlayerPrefs.GetInt("usingSpeaker") == 1)
+        if (PlayerPrefs.GetInt("usingPhotoLeft", 0) == 1)
         {
-            SetFlag("PersonalSpeaker", true);
+            SetFlag("PhotoLeft", true);
         }
-        if (PlayerPrefs.GetInt("usingPhoto", 0) == 1)
+        if (PlayerPrefs.GetInt("usingPhotoRight", 0) == 1)
         {
-            SetFlag("hasPhoto", true);
+            SetFlag("PhotoRight", true);
         }
     }
 
@@ -134,9 +135,29 @@ public class GameManagerScript : MonoBehaviour
         }
         else if (Keyboard.current.escapeKey.wasPressedThisFrame && paused)
         {
-            UnPause();
+            if (hints.activeSelf)
+            {
+                UnshowHints();
+            }
+            else
+            {
+                UnPause();
+            }
         }
     }
+
+    public void ShowHints()
+    {
+        pause.SetActive(false);
+        hints.SetActive(true);
+    }
+
+    public void UnshowHints()
+    {
+        hints.SetActive(false);
+        pause.SetActive(true);
+    }
+
     void Awake()
     {
         if (instance == null)
@@ -384,24 +405,25 @@ public class GameManagerScript : MonoBehaviour
         }
 
 
-        if (currentPeriod == TimePeriod.EndOfDay &&actionsRemaining == 4 && hallEndOfDayCutscenes != null)
+        if (currentPeriod == TimePeriod.EndOfDay && actionsRemaining == 4 && hallEndOfDayCutscenes != null && !GetBool("bossDefeated"))
         {
             if (GetBool("creekingComplete"))
             {
-                // Mission 3 completed
-                StartCoroutine(WaitForEvent( hallEndOfDayCutscenes.EndOfDayComplete()));
+                StartCoroutine(WaitForEvent(hallEndOfDayCutscenes.EndOfDayComplete()));
             }
             else if (!GetBool("hasChapelPass"))
             {
-                // Mission 1 - Sam checks your chapel credits
                 StartCoroutine(WaitForEvent(hallEndOfDayCutscenes.SamHello()));
             }
             else if (GetBool("samKnockedOut"))
             {
-                // Mission 2 completed
-                SetFlag("PersonalSpeaker", true);
+                SetFlag("PhotoLeft", true);
 
-                StartCoroutine(WaitForEvent( hallEndOfDayCutscenes.EndOfDayComplete()));
+                StartCoroutine(WaitForEvent(hallEndOfDayCutscenes.EndOfDayComplete()));
+            }
+            else
+            {
+                StartCoroutine(WaitForEvent(hallEndOfDayCutscenes.EndOfDayComplete()));
             }
         }
 
@@ -441,6 +463,16 @@ public class GameManagerScript : MonoBehaviour
         {
             StartCoroutine(WaitForEvent(quadCutscenes.WillieGather()));
         }
+        if (currentPeriod == TimePeriod.Lunch && actionsRemaining == 5 && GetBool("lucaPath"))
+        {
+            if (!GetBool("hasSpikeball") || !GetBool("hasSpikeballNet"))
+            {
+                dialogueRunner.StartDialogue("SpikeballFailed");
+                return;
+            }
+        }
+
+
     }
 
     //waits for a current event to be finished before starting another
@@ -699,18 +731,17 @@ public class GameManagerScript : MonoBehaviour
         if (GetBool("hasChapelPass"))
         {
             PlayerPrefs.SetInt("hasChapelPass", 1);
-            PlayerPrefs.Save();
         }
-        if (GetBool("PersonalSpeaker"))
+        if (GetBool("PhotoLeft"))
         {
-            PlayerPrefs.SetInt("PersonalSpeaker", 1);
-            PlayerPrefs.Save();
+            PlayerPrefs.SetInt("PhotoLeft", 1);
         }
-        if (GetBool("hasPhoto") && GetBool("creekingComplete"))
+        if (GetBool("PhotoRight") && GetBool("creekingComplete"))
         {
-            PlayerPrefs.SetInt("hasPhoto", 1);
-            PlayerPrefs.Save();
+            PlayerPrefs.SetInt("PhotoRight", 1);
         }
+
+        PlayerPrefs.Save();
 
         Time.timeScale = 1f;
 

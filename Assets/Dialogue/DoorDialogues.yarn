@@ -169,9 +169,10 @@ Do you want to leave the chapel?
 
 title: EndOfDay
 ---
-Looks like it's getting late, time to head back to the hall. 
-<<changeScene "HallAfternoon">>
+Looks like it's getting late, time to head back to the hall.
+
 <<nextPeriod>>
+<<changeScene "HallAfternoon">>
 <<stop>>
 ===
 
