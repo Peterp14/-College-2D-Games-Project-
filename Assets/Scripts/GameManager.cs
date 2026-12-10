@@ -111,6 +111,11 @@ public class GameManagerScript : MonoBehaviour
     public string bossScene = "BossFight";
     public bool inBossFight = false;
 
+    public CanvasGroup fadeOverlay;
+    public float fadeDuration = .7f;
+
+    private bool transitioning = false;
+
     private void Start()
     {
         if (PlayerPrefs.GetInt("usingChapelPass", 0) == 1)
@@ -203,6 +208,24 @@ public class GameManagerScript : MonoBehaviour
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         //inBossFight = scene.name == bossScene;
+        GameObject gameUI = GameObject.Find("GameUI");
+
+        fadeOverlay = null;
+
+        if (gameUI != null)
+        {
+            Transform overlay = gameUI.transform.Find("FadeOverlay");
+
+            if (overlay != null)
+            {
+                fadeOverlay = overlay.GetComponent<CanvasGroup>();
+            }
+        }
+
+        if (fadeOverlay != null)
+        {
+            fadeOverlay.alpha = transitioning ? 1f : 0f;
+        }
 
         if (inBossFight)
         {
@@ -274,7 +297,7 @@ public class GameManagerScript : MonoBehaviour
         }
 
         // Save when entering the first scene of a new period
-        else if (checkpointPending)
+        else if (checkpointPending || scene.name == "Willie'sDen")
         {
             SavePeriodCheckpoint();
             checkpointPending = false;
@@ -292,18 +315,65 @@ public class GameManagerScript : MonoBehaviour
 
     public void ChangeScene(string sceneName)
     {
+        if (transitioning)
+            return;
+
         previousScene = SceneManager.GetActiveScene().name;
 
         if (sceneName == bossScene)
         {
-            // Stop pending campus events
             StopAllCoroutines();
             eventRunning = false;
-
             inBossFight = true;
         }
 
-        SceneManager.LoadScene(sceneName);
+        StartCoroutine(SceneTransition(sceneName));
+    }
+
+    private IEnumerator SceneTransition(string sceneName)
+    {
+        transitioning = true;
+
+        if (player != null)
+        {
+            player.inCutscene = true;
+            player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+            player.GetComponent<Animator>().SetBool("isMoving", false);
+        }
+
+        yield return Fade(1f);
+
+        yield return SceneManager.LoadSceneAsync(sceneName);
+
+        yield return Fade(0f);
+
+        transitioning = false;
+
+    }
+
+    private IEnumerator Fade(float target)
+    {
+        if (fadeOverlay == null)
+            yield break;
+
+        float start = fadeOverlay.alpha;
+        float elapsed = 0f;
+
+        while (elapsed < fadeDuration)
+        {
+            if (fadeOverlay == null)
+                yield break;
+
+            elapsed += Time.unscaledDeltaTime;
+            fadeOverlay.alpha = Mathf.Lerp(start, target, Mathf.Clamp01(elapsed / fadeDuration));
+
+            yield return null;
+        }
+
+        if (fadeOverlay != null)
+        {
+            fadeOverlay.alpha = target;
+        }
     }
 
 
@@ -347,6 +417,7 @@ public class GameManagerScript : MonoBehaviour
     //conditions throughout the game that cause events to happen. Method is called at beginning of a scene or after an action was used
     private void EventChecks()
     {
+
         if (inBossFight)
             return;
 
@@ -595,8 +666,7 @@ public class GameManagerScript : MonoBehaviour
 
             yield return new WaitUntil(() => !dialogueRunner.IsDialogueRunning);
         }
-
-        if (currentPeriod == TimePeriod.Lunch && GetBool("starving") == false)
+        else if (currentPeriod == TimePeriod.Lunch && GetBool("starving") == false)
         {
             if (GetBool("hasMilk"))
             {
@@ -611,15 +681,12 @@ public class GameManagerScript : MonoBehaviour
                 yield return new WaitUntil(() => !dialogueRunner.IsDialogueRunning);
             }
         }
-
-        if (currentPeriod == TimePeriod.Chapel)
+        else if (currentPeriod == TimePeriod.Chapel)
         {
             dialogueRunner.StartDialogue("ChapelOver");
 
             yield return new WaitUntil(() => !dialogueRunner.IsDialogueRunning);
         }
-
-
     }
 
     private IEnumerator WillieDeath()
@@ -697,6 +764,7 @@ public class GameManagerScript : MonoBehaviour
     {
         StopAllCoroutines();
         eventRunning = false;
+        transitioning = false; 
 
         restartAtFinalDen = inBossFight;
 
