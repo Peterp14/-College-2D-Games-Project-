@@ -80,6 +80,7 @@ public class GameManagerScript : MonoBehaviour
         { "speakerStolen",false },
         { "lukeHasSpeaker", false }, //should be false
         { "gingerBicker", false }, //should be false
+        { "activeFight", false }, //f
         { "samSpeakerBack", false }, //should be false
         { "samKnockedOut", false }, //should be false
         { "hasMilk", false }, //should be false
