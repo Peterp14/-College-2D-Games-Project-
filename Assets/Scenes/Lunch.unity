@@ -2206,8 +2206,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraScript
   player: {fileID: 2099579204}
   offset: {x: 0, y: 0, z: -10}
-  minX: -1
-  maxX: 1
+  minX: -1.6
+  maxX: 1.6
   minY: -3
   maxY: 3
   followSpeed: 5
