@@ -2,9 +2,6 @@ using UnityEngine;
 using System.Collections;
 using Yarn.Unity;
 
-using UnityEngine.UIElements;
-
-
 public class LunchCutsceneScript : MonoBehaviour
 {
     public GameObject guyGettingFood;

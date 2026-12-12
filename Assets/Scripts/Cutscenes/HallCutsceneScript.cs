@@ -1,7 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.TextCore.Text;
-using UnityEngine.UIElements;
 using Yarn.Unity;
 
 public class HallCutsceneScript : MonoBehaviour
