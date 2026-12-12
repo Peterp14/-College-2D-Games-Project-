@@ -22,7 +22,10 @@ public class ActionUIScript : MonoBehaviour
     public GameObject towel;
     public GameObject itemDrawer;
 
-    public GameObject paperCrumbled; 
+    public GameObject paperCrumbled;
+
+    public GameObject photoLeft;
+    public GameObject photoRight;
 
     private DialogueRunner _dialogue;
     private bool showingItems = false;
@@ -92,6 +95,8 @@ public class ActionUIScript : MonoBehaviour
         spikeball.SetActive(showingItems && (bool) GameManagerScript.instance.flags["hasSpikeballNet"]);
         milk.SetActive(showingItems && (bool) GameManagerScript.instance.flags["hasMilk"]);
         towel.SetActive(showingItems && (bool) GameManagerScript.instance.flags["hasTowel"]);
+        photoLeft.SetActive(showingItems && (bool)GameManagerScript.instance.flags["PhotoLeft"]);
+        photoRight.SetActive(showingItems && (bool)GameManagerScript.instance.flags["PhotoRight"]);
     }
 
     public void ToggleItems()
