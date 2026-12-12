@@ -120,8 +120,8 @@ Luca: Honestly, I'll take anything at this point.
 Luca: Wait, what's this? There's something in the water.
 Luca: Huh... looks like an old photo of Stephen with claw marks on it...
 Luca: Here, you can hold onto this. 
-You received a new permanent item! Old Photo
-<<setBool "hasPhoto" true>>
+You received a new permanent item! Right Photo
+<<setBool "PhotoRight" true>>
 Luca: Seriously, man. Couldn't have done it without you.
 Coffee Girl: Thank you so much!
 <<setBool "creekingComplete" true>>

@@ -2330,11 +2330,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4351335078105015629, guid: 8b74c36ae69950341b1b3a8aae2cf878, type: 3}
       propertyPath: m_SortingLayer
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4351335078105015629, guid: 8b74c36ae69950341b1b3a8aae2cf878, type: 3}
       propertyPath: m_SortingLayerID
-      value: -480387333
+      value: -2116437731
       objectReference: {fileID: 0}
     - target: {fileID: 4799391079825678276, guid: 8b74c36ae69950341b1b3a8aae2cf878, type: 3}
       propertyPath: m_LocalScale.x
