@@ -893,6 +893,14 @@ public class QuadCutsceneScript : MonoBehaviour
     {
         yield return MoveActor(luca, lucaEscapePosition.position);
         luca.SetActive(false);
+        if ((bool) GameManagerScript.instance.flags["lucaKnowsCreeking"])
+        {
+            PlayerPrefs.SetInt("separateLucaLukeLunch", 1);
+        }
+        else if (!(bool) GameManagerScript.instance.flags["samCreeking"])
+        {
+            PlayerPrefs.SetInt("forgotTellSamCreeking", 1);
+        }
     }
 
     private IEnumerator Fade(float target)

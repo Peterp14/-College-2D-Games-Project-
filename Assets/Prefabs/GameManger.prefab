@@ -112,7 +112,7 @@ RectTransform:
   - {fileID: 5373008218358252257}
   - {fileID: 3226167313673316088}
   - {fileID: 8975487223743969688}
-  - {fileID: 8217710400127057870}
+  - {fileID: 7053167527491900614}
   - {fileID: 7915114040901507945}
   - {fileID: 8927400438334635482}
   - {fileID: 209395776408237649}
@@ -759,11 +759,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: message
-      value: Sample Text
+      value: Beat Willie in the fight
       objectReference: {fileID: 0}
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: conditionFlag
-      value: foo
+      value: diedDuringBossFight
       objectReference: {fileID: 0}
     - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: m_Pivot.x
@@ -883,6 +883,136 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
   m_PrefabInstance: {fileID: 1838814973725083767}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2803494187108938556
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5175988471956806877}
+    m_Modifications:
+    - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: message
+      value: Sam's kinda slow, make sure you have time after you alert him
+      objectReference: {fileID: 0}
+    - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: conditionFlag
+      value: needToDistractSam
+      objectReference: {fileID: 0}
+    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -188
+      objectReference: {fileID: 0}
+    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -208
+      objectReference: {fileID: 0}
+    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7485673207701436337, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_Name
+      value: Hint (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8245171069867720553, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+--- !u!224 &7053167527491900614 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
+  m_PrefabInstance: {fileID: 2803494187108938556}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3085461811682458771
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -893,11 +1023,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: message
-      value: Sample Text
+      value: What can we do to separate Luke and Luca during lucnh?
       objectReference: {fileID: 0}
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: conditionFlag
-      value: foo
+      value: separateLucaLukeLunch
       objectReference: {fileID: 0}
     - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: m_Pivot.x
@@ -1012,136 +1142,6 @@ PrefabInstance:
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
   m_PrefabInstance: {fileID: 3085461811682458771}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &3819841327691110452
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 5175988471956806877}
-    m_Modifications:
-    - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: message
-      value: Sample Text
-      objectReference: {fileID: 0}
-    - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: conditionFlag
-      value: foo
-      objectReference: {fileID: 0}
-    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_Pivot.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_Pivot.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.75
-      objectReference: {fileID: 0}
-    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.75
-      objectReference: {fileID: 0}
-    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -188
-      objectReference: {fileID: 0}
-    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -208
-      objectReference: {fileID: 0}
-    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7485673207701436337, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_Name
-      value: Hint (7)
-      objectReference: {fileID: 0}
-    - target: {fileID: 8245171069867720553, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-      propertyPath: m_AdditionalShaderChannelsFlag
-      value: 25
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
---- !u!224 &8217710400127057870 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
-  m_PrefabInstance: {fileID: 3819841327691110452}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4153204550970100361
 PrefabInstance:
@@ -1415,11 +1415,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: message
-      value: Sample Text
+      value: If we could just start a long fight, Sam would have to stop it...
       objectReference: {fileID: 0}
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: conditionFlag
-      value: foo
+      value: needToDistractSam
       objectReference: {fileID: 0}
     - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: m_Pivot.x
@@ -1545,11 +1545,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: message
-      value: Sample Text
+      value: The only time to tell Sam about the creeking is on the Quad
       objectReference: {fileID: 0}
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: conditionFlag
-      value: foo
+      value: forgotTellSamCreeking
       objectReference: {fileID: 0}
     - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: m_Pivot.x
@@ -1809,11 +1809,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: message
-      value: Sanmple Text
+      value: Gather enough people to confront Will
       objectReference: {fileID: 0}
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: conditionFlag
-      value: foo
+      value: diedToWillieBefore
       objectReference: {fileID: 0}
     - target: {fileID: 4101720886614163751, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: m_IsActive
@@ -2202,11 +2202,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: message
-      value: Sample Text
+      value: Make sure to talk to Coffee Girl at the beginning of class.
       objectReference: {fileID: 0}
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: conditionFlag
-      value: foo
+      value: talkToCoffeeGirl
       objectReference: {fileID: 0}
     - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: m_Pivot.x
@@ -2462,11 +2462,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: message
-      value: Sample Text
+      value: Sneak past Willie so he doesn't see you
       objectReference: {fileID: 0}
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: conditionFlag
-      value: foo
+      value: diedDuringStealth
       objectReference: {fileID: 0}
     - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: m_Pivot.x
@@ -2596,11 +2596,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: message
-      value: Sample Text
+      value: Use as many actions that involve Prof.
       objectReference: {fileID: 0}
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: conditionFlag
-      value: foo
+      value: notEnoughProfDistraction
       objectReference: {fileID: 0}
     - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: m_Pivot.x

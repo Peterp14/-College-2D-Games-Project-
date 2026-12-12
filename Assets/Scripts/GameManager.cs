@@ -63,6 +63,7 @@ public class GameManagerScript : MonoBehaviour
         { "hasEvidence", false }, //should be false
         { "profRan", false },
         { "willieSeenEvidence", false }, //should be false
+
         { "lukePath", false }, //should be false
         { "willieInChapel", false }, //should be false
         { "skipperDead",false},
@@ -429,6 +430,20 @@ public class GameManagerScript : MonoBehaviour
         if (currentPeriod > TimePeriod.Class)
         {
             PlayerPrefs.SetInt("hasExitedClassroom", 1);
+            if ((bool) flags["lukePath"])
+            {
+                PlayerPrefs.SetInt("notEnoughProfDistraction", 1);
+            }
+        }
+
+        if ((bool) flags["lucaPath"])
+        {
+            PlayerPrefs.SetInt("talkToCoffeeGirl", 1);
+        }
+
+        if ((bool) flags["lukePath"] && currentPeriod == TimePeriod.Afternoon && !(bool) flags["samKnockedOut"])
+        {
+            PlayerPrefs.SetInt("needToDistractSam", 1);
         }
 
         if (currentPeriod > TimePeriod.Lunch)
@@ -629,6 +644,7 @@ public class GameManagerScript : MonoBehaviour
 
     public void BossFightLost()
     {
+        PlayerPrefs.SetInt("diedDuringBossFight", 1);
         GameOver("You couldn't defeat Willie!");
     }
 
@@ -652,6 +668,11 @@ public class GameManagerScript : MonoBehaviour
         reason.text = deathMessage;
         gameOver.SetActive(true);
         Time.timeScale = 0f;
+
+        if ((bool) flags["lukePath"] && currentPeriod == TimePeriod.Class)
+        {
+            PlayerPrefs.SetInt("notEnoughProfDistraction", 1);
+        }
     }
 
     public void RestartGame()
@@ -728,6 +749,7 @@ public class GameManagerScript : MonoBehaviour
 
         if (GetBool("gatheringPeople"))
         {
+            PlayerPrefs.SetInt("diedToWillieBefore", 1);
             GameOver("Willie attacked you due to lack of safety in numbers");
         }
         else

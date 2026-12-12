@@ -206,6 +206,8 @@ public class WilliePatrolScript : MonoBehaviour
 
         animator.SetBool("Moving", false);
 
+        PlayerPrefs.SetInt("diedDuringStealth", 1);
+
         StartCoroutine(DeathSequence());
     }
 
