@@ -1023,11 +1023,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: message
-      value: Sample Text
+      value: What can we do to separate Luke and Luca during lucnh?
       objectReference: {fileID: 0}
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: conditionFlag
-      value: foo
+      value: separateLucaLukeLunch
       objectReference: {fileID: 0}
     - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: m_Pivot.x
@@ -1545,11 +1545,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: message
-      value: Sample Text
+      value: The only time to tell Sam about the creeking is on the Quad
       objectReference: {fileID: 0}
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: conditionFlag
-      value: foo
+      value: forgotTellSamCreeking
       objectReference: {fileID: 0}
     - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: m_Pivot.x
@@ -2202,11 +2202,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: message
-      value: Sample Text
+      value: Make sure to talk to Coffee Girl at the beginning of class.
       objectReference: {fileID: 0}
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: conditionFlag
-      value: foo
+      value: talkToCoffeeGirl
       objectReference: {fileID: 0}
     - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: m_Pivot.x

@@ -432,6 +432,11 @@ public class GameManagerScript : MonoBehaviour
             }
         }
 
+        if ((bool) flags["lucaPath"])
+        {
+            PlayerPrefs.SetInt("talkToCoffeeGirl", 1);
+        }
+
         if ((bool) flags["lukePath"] && currentPeriod == TimePeriod.Afternoon && !(bool) flags["samKnockedOut"])
         {
             PlayerPrefs.SetInt("needToDistractSam", 1);
