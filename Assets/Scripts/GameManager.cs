@@ -688,6 +688,12 @@ public class GameManagerScript : MonoBehaviour
 
             yield return new WaitUntil(() => !dialogueRunner.IsDialogueRunning);
         }
+        else if (currentPeriod == TimePeriod.Afternoon)
+        {
+            dialogueRunner.StartDialogue("EndOfDay");
+
+            yield return new WaitUntil(() => !dialogueRunner.IsDialogueRunning);
+        }
     }
 
     private IEnumerator WillieDeath()
