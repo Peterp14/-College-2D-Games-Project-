@@ -118,6 +118,7 @@ public class LunchCutsceneScript : MonoBehaviour
 
         yield return new WaitForSeconds(1f);
 
+        PlayerPrefs.SetInt("noCreditLeftGingerKilled", 1);
         GameManagerScript.instance.GameOver("You picked a fight you couldn't win! Come next time with backup!");
     }
 

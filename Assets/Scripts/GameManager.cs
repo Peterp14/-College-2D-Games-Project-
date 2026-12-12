@@ -422,6 +422,21 @@ public class GameManagerScript : MonoBehaviour
         if (inBossFight)
             return;
 
+        if (currentPeriod > TimePeriod.Class)
+        {
+            PlayerPrefs.SetInt("hasExitedClassroom", 1);
+        }
+
+        if (currentPeriod > TimePeriod.Lunch)
+        {
+            PlayerPrefs.SetInt("noCreditLeftGingerKilled", 1);
+        }
+
+        if (currentPeriod == TimePeriod.EndOfDay)
+        {
+            PlayerPrefs.SetInt("cantFindWillie", 1);
+        }
+
         if (currentPeriod == TimePeriod.Morning && actionsRemaining == 4)
         {
             StartCoroutine(WaitForEvent(hallCutscenes.SamHello()));
@@ -685,6 +700,12 @@ public class GameManagerScript : MonoBehaviour
         else if (currentPeriod == TimePeriod.Chapel)
         {
             dialogueRunner.StartDialogue("ChapelOver");
+
+            yield return new WaitUntil(() => !dialogueRunner.IsDialogueRunning);
+        }
+        else if (currentPeriod == TimePeriod.Afternoon)
+        {
+            dialogueRunner.StartDialogue("EndOfDay");
 
             yield return new WaitUntil(() => !dialogueRunner.IsDialogueRunning);
         }
