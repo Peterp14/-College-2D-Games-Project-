@@ -759,11 +759,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: message
-      value: Sample Text
+      value: Beat Willie in the fight
       objectReference: {fileID: 0}
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: conditionFlag
-      value: foo
+      value: diedDuringBossFight
       objectReference: {fileID: 0}
     - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: m_Pivot.x
@@ -1809,11 +1809,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: message
-      value: Sanmple Text
+      value: Gather enough people to confront Will
       objectReference: {fileID: 0}
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: conditionFlag
-      value: foo
+      value: diedToWillieBefore
       objectReference: {fileID: 0}
     - target: {fileID: 4101720886614163751, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: m_IsActive
@@ -2462,11 +2462,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: message
-      value: Sample Text
+      value: Sneak past Willie so he doesn't see you
       objectReference: {fileID: 0}
     - target: {fileID: 2446049733958806948, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: conditionFlag
-      value: foo
+      value: diedDuringStealth
       objectReference: {fileID: 0}
     - target: {fileID: 5118870267505518586, guid: 236ffc6a38bfee64a95ba69346726c66, type: 3}
       propertyPath: m_Pivot.x

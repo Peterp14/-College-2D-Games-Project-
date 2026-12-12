@@ -631,6 +631,7 @@ public class GameManagerScript : MonoBehaviour
 
     public void BossFightLost()
     {
+        PlayerPrefs.SetInt("diedDuringBossFight", 1);
         GameOver("You couldn't defeat Willie!");
     }
 
@@ -733,6 +734,7 @@ public class GameManagerScript : MonoBehaviour
 
         if (GetBool("gatheringPeople"))
         {
+            PlayerPrefs.SetInt("diedToWillieBefore", 1);
             GameOver("Willie attacked you due to lack of safety in numbers");
         }
         else
