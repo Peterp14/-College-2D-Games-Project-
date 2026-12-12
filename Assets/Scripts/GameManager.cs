@@ -203,6 +203,12 @@ public class GameManagerScript : MonoBehaviour
     public void SetFlag(string key, object value)
     {
         flags[key] = value;
+
+        if (key == "PhotoRight" || key == "PhotoLeft" || key == "hasChapelPass")
+        {
+            Debug.Log($"Flag {key} set to {value}");
+            SaveUnlocks();
+        }
     }
 
     //Grab neccisary elements on a scene load, gives yarn spinner methods and vars to use
@@ -512,6 +518,10 @@ public class GameManagerScript : MonoBehaviour
             {
                 StartCoroutine(WaitForEvent(hallEndOfDayCutscenes.EndOfDayComplete()));
             }
+    
+            SaveUnlocks(); 
+            
+
         }
 
 
@@ -633,6 +643,8 @@ public class GameManagerScript : MonoBehaviour
 
         restartAtFinalDen = true;
 
+        aSource.Play(); 
+
         ChangeScene(previousScene);
     }
 
@@ -742,6 +754,8 @@ public class GameManagerScript : MonoBehaviour
 
     private IEnumerator EndOfDayCompleteCall()
     {
+        SaveUnlocks();
+
         yield return StartCoroutine(hallEndOfDayCutscenes.EndOfDayComplete());
     }
 
@@ -826,7 +840,7 @@ public class GameManagerScript : MonoBehaviour
         {
             PlayerPrefs.SetInt("PhotoLeft", 1);
         }
-        if (GetBool("PhotoRight") && GetBool("creekingComplete"))
+        if (GetBool("PhotoRight"))
         {
             PlayerPrefs.SetInt("PhotoRight", 1);
         }
@@ -839,6 +853,15 @@ public class GameManagerScript : MonoBehaviour
         instance = null;
 
         SceneManager.LoadScene("MainMenu");
+    }
+
+    private void SaveUnlocks()
+    {
+        if (GetBool("hasChapelPass")) PlayerPrefs.SetInt("hasChapelPass", 1);
+        if (GetBool("PhotoLeft")) PlayerPrefs.SetInt("PhotoLeft", 1);
+        if (GetBool("PhotoRight")) PlayerPrefs.SetInt("PhotoRight", 1);
+        PlayerPrefs.Save();
+        Debug.Log($"Saved: pass={PlayerPrefs.GetInt("hasChapelPass")}, left={PlayerPrefs.GetInt("PhotoLeft")}, right={PlayerPrefs.GetInt("PhotoRight")}, creeking={GetBool("creekingComplete")}");
     }
 
     public void Pause()

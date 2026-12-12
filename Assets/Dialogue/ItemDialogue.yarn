@@ -85,6 +85,12 @@ title: steal
 
 title: SpikeballNet
 ---
+
+<<if isPeriod("Afternoon")>>
+    Spikeball, cool!
+    <<stop>>
+<<endif>> 
+
 <<if getBool("spikeballPlan") && getBool("hasSpikeball")>>
     The spikeball net is unattended.
 

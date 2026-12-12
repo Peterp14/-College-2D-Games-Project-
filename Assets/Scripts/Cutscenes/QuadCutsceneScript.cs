@@ -1359,13 +1359,19 @@ public class QuadCutsceneScript : MonoBehaviour
         peter.transform.localScale *= denCharacterScale;
         luke.transform.localScale *= denCharacterScale;
 
+        // Flip all characters horizontally
+        player.GetComponent<SpriteRenderer>().flipX = false;
+        peter.GetComponent<SpriteRenderer>().flipX = false;
+        sam.GetComponent<SpriteRenderer>().flipX = true;
+        luke.GetComponent<SpriteRenderer>().flipX = false;
+        luca.GetComponent<SpriteRenderer>().flipX = true;
+
         cameraScript.enabled = false;
         Camera quadCamera = cameraScript.GetComponent<Camera>();
         if (quadCamera == null) quadCamera = Camera.main;
         if (quadCamera != null) quadCamera.enabled = false;
         denCamera.gameObject.SetActive(true);
         denCamera.enabled = true;
-
     }
 
     public IEnumerator WillieConfrontSetOff()

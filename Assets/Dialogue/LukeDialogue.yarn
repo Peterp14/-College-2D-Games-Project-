@@ -318,6 +318,6 @@ Luke: The party is a huge hit! Even Willie showed up!
 Luke: Thanks for all your help today, man. Couldn't have done it without you.
 Luke: Using Linux, the superior operating system, I was able to go through some secret files and I managed to print this old photo of Willie! Only the left side however, you can have it
 Got Permanent Item: Old Photo Left
-
+<<setBool "PhotoLeft" true>>
 <<jump EndOfDay>>
 ===
