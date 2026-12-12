@@ -1,0 +1,387 @@
+fileFormatVersion: 2
+guid: c56de464a340cd4438bf8660d72f9a56
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3464444098630044539
+    second: fight-cloud-spritesheet-4x2_0
+  - first:
+      213: 2906549636738119741
+    second: fight-cloud-spritesheet-4x2_1
+  - first:
+      213: -7560390679528505855
+    second: fight-cloud-spritesheet-4x2_2
+  - first:
+      213: 7838761748619682192
+    second: fight-cloud-spritesheet-4x2_3
+  - first:
+      213: -422771908150479386
+    second: fight-cloud-spritesheet-4x2_4
+  - first:
+      213: 153126247944403622
+    second: fight-cloud-spritesheet-4x2_5
+  - first:
+      213: -6617633173499558126
+    second: fight-cloud-spritesheet-4x2_6
+  - first:
+      213: -5565820114217608036
+    second: fight-cloud-spritesheet-4x2_7
+  - first:
+      213: -8406810258190318238
+    second: fight-cloud-spritesheet-4x2_8
+  - first:
+      213: 4618697175489729416
+    second: fight-cloud-spritesheet-4x2_9
+  - first:
+      213: -3845653976330088503
+    second: fight-cloud-spritesheet-4x2_10
+  - first:
+      213: 3617623430883594362
+    second: fight-cloud-spritesheet-4x2_11
+  - first:
+      213: -7167922188575094402
+    second: fight-cloud-spritesheet-4x2_12
+  - first:
+      213: -5385840538463744025
+    second: fight-cloud-spritesheet-4x2_13
+  - first:
+      213: -4375375514742094104
+    second: fight-cloud-spritesheet-4x2_14
+  - first:
+      213: -2155649419306978414
+    second: fight-cloud-spritesheet-4x2_15
+  - first:
+      213: 2928721868417765521
+    second: fight-cloud-spritesheet-4x2_16
+  - first:
+      213: 8413664666267287805
+    second: fight-cloud-spritesheet-4x2_17
+  - first:
+      213: -5458513797571882692
+    second: fight-cloud-spritesheet-4x2_18
+  - first:
+      213: -8606936829525471681
+    second: fight-cloud-spritesheet-4x2_19
+  - first:
+      213: 2951251901104835987
+    second: fight-cloud-spritesheet-4x2_20
+  - first:
+      213: 1158424435254861003
+    second: fight-cloud-spritesheet-4x2_21
+  - first:
+      213: -3480604339081538957
+    second: fight-cloud-spritesheet-4x2_22
+  - first:
+      213: -6549694107882471149
+    second: fight-cloud-spritesheet-4x2_23
+  - first:
+      213: -6809792077491067000
+    second: fight-cloud-spritesheet-4x2_24
+  - first:
+      213: 7457709044964548316
+    second: fight-cloud-spritesheet-4x2_25
+  - first:
+      213: -2052846250556388223
+    second: fight-cloud-spritesheet-4x2_26
+  - first:
+      213: -2563937406940337430
+    second: fight-cloud-spritesheet-4x2_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fightcloud_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ee0dbaa0ef727e46b716a6599bee643
+      internalID: 97778992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fightcloud_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f5a4f52c3189f84c9dc261446b78b3d
+      internalID: -742435252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fightcloud_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9237815b5aa02f34d902eefd9fdf1c9f
+      internalID: 30830704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fightcloud_3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5eeba328e5d09224b95a380dcd906333
+      internalID: 77648788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fightcloud_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 091b4e14d7425754f91001c8133819e6
+      internalID: -421350801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fightcloud_5
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5148861c6b2285046abc1ce3bdfbbc4f
+      internalID: 1956850786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fightcloud_6
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44c175eb81b7a224d8d3182c9fb62a26
+      internalID: -1251877308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fightcloud_7
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19a27c8f9cba7584f9c4aba4cc855f30
+      internalID: 1647333523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b099e7465376fc545ac0f2bce29aedd6
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":2.0},"gridSpriteSize":{"x":256.0,"y":256.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      fightcloud_0: 97778992
+      fightcloud_1: -742435252
+      fightcloud_2: 30830704
+      fightcloud_3: 77648788
+      fightcloud_4: -421350801
+      fightcloud_5: 1956850786
+      fightcloud_6: -1251877308
+      fightcloud_7: 1647333523
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

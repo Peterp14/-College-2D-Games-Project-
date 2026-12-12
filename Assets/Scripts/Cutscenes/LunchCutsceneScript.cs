@@ -20,6 +20,7 @@ public class LunchCutsceneScript : MonoBehaviour
     public GameObject purpleGuy;
     public GameObject sam;
 
+    public GameObject cloud;
 
     void Start()
     {
@@ -35,6 +36,7 @@ public class LunchCutsceneScript : MonoBehaviour
         {
             manager = FindFirstObjectByType<GameManagerScript>();
         }
+        cloud.SetActive(false);
 
     }
     public IEnumerator CharacterGotHisFood()
@@ -182,14 +184,36 @@ public class LunchCutsceneScript : MonoBehaviour
         box.enabled = false;
         gregSprite.flipX = false;
 
+        Animator animator = purpleGuy.GetComponent<Animator>();
+        SpriteRenderer sprite = purpleGuy.GetComponent<SpriteRenderer>();
+
+        Vector3 destination1 = new Vector3(
+            guyGettingFood.transform.position.x + 1.7f,
+            guyGettingFood.transform.position.y - 3.5f,
+            guyGettingFood.transform.position.z
+        );
+
+        while (Vector3.Distance(purpleGuy.transform.position, destination1) > 0.05f)
+        {
+            if (sprite != null)
+                sprite.flipX = destination1.x < purpleGuy.transform.position.x;
+
+            purpleGuy.transform.position = Vector3.MoveTowards(
+                purpleGuy.transform.position,
+                destination1,
+                moveSpeed * Time.deltaTime
+            );
+
+            yield return null;
+        }
+
         Vector3 destination = new Vector3(
             guyGettingFood.transform.position.x + 1.2f,
             guyGettingFood.transform.position.y,
             guyGettingFood.transform.position.z
         );
 
-        Animator animator = purpleGuy.GetComponent<Animator>();
-        SpriteRenderer sprite = purpleGuy.GetComponent<SpriteRenderer>();
+        
 
         if (animator != null)
             animator.SetBool("Moving", true);
@@ -207,6 +231,8 @@ public class LunchCutsceneScript : MonoBehaviour
 
             yield return null;
         }
+
+        cloud.SetActive(true);
 
         if (animator != null)
             animator.SetBool("Moving", false);

@@ -8,6 +8,10 @@ title: LunchGuy
 <<declare $seenWindowsGuy = false>>
 <<declare $gingerRevengeArc = false>>
 
+<<if getBool("activeFight")>>
+    <<jump ActivelyFighting>>
+<<endif>>
+
 <<if getBool("hasMilk")>>
     <<jump LunchGuyOops>>
 <<endif>>
@@ -172,6 +176,7 @@ title: GingerNarc
 ---
 Ginger: You serious? What is his deal? Gimme a sec, I'm going to give him a piece of my mind! Make sure Sam, that RA, doesn't stop me.
 <<setBool "gingerBicker" true>>
+<<setBool "activeFight" true>>
 <<useAction>>
 <<stop>>
 ===
@@ -194,3 +199,29 @@ Ginger: It is on!
 Greg: Dude!
 
 ===
+
+title: ActivelyFighting
+---
+
+Greg: It is on!
+Ginger: You bet it is!
+
+===
+
+title: Headphones
+---
+
+Headphones guy: Yo yo yo! I'm headphones guy!
+Headphones guy: Guess what I am wearing?
+
+-> Beanie?
+    Beanie guy: Yea, you sure nailed it.
+    He goes back to listening to music.
+    <<stop>>
+-> Headphones?
+    Headphones guy: You know it! They're the best!
+    He goes back to listening to music.
+    <<stop>>
+===
+
+
